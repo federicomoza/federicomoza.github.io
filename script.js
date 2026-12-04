@@ -50,6 +50,12 @@ const translations = {
     "projects.liveTag": "Open Source",
     "projects.liveDemoBadge": "Ejecutable en vivo",
     "projects.tryLive": "🚀 Probar en vivo",
+    "projects.p9Title": "Real-Time Cloud & AI Pipeline Simulator",
+    "projects.p9Desc":
+      "Simulador animado en tiempo real de arquitectura AWS (API Gateway → SQS → Lambda → S3 → AI) con picos de tráfico 3x, Chaos Engineering, auto-escalado y logs JSON.",
+    "projects.p10Title": "Power BI Enterprise Retail Analytics",
+    "projects.p10Desc":
+      "Proyecto experto de Power BI: Modelo Estrella Kimball, medidas DAX (YoY %, YTD, ABC Pareto), Power Query M, RLS y Dashboard Ejecutivo interactivo con inspector DAX.",
     "projects.p7Title": "AWS Cost & FinOps Estimator",
     "projects.p7Desc":
       "Simulador web interactivo para estimar costos mensuales y anuales en AWS (USD y COP), con presets de arquitectura, recomendaciones FinOps y exportación JSON/CSV.",
@@ -143,6 +149,12 @@ const translations = {
     "projects.liveTag": "Open Source",
     "projects.liveDemoBadge": "Live Interactive",
     "projects.tryLive": "🚀 Try Live Demo",
+    "projects.p9Title": "Real-Time Cloud & AI Pipeline Simulator",
+    "projects.p9Desc":
+      "Live 60fps streaming simulator of an AWS + AI pipeline (API Gateway → SQS → Lambda → S3 → AI) featuring 3x traffic spikes, Chaos Engineering, auto-scaling & JSON logs.",
+    "projects.p10Title": "Power BI Enterprise Retail Analytics",
+    "projects.p10Desc":
+      "Expert Power BI analytics project: Kimball Star Schema, advanced DAX (YoY %, YTD, ABC Pareto), Power Query M, RLS & live executive dashboard with DAX inspector.",
     "projects.p7Title": "AWS Cost & FinOps Estimator",
     "projects.p7Desc":
       "Interactive web simulator estimating monthly & annual AWS cloud costs (USD & COP) with architecture presets, FinOps tips, and JSON/CSV export.",
