@@ -46,17 +46,17 @@ const translations = {
     "projects.eyebrow": "Portafolio",
     "projects.title": "Proyectos Destacados",
     "projects.desc":
-      "Plantilla lista para enlazar tus repositorios públicos de GitHub conforme los vayas publicando.",
-    "projects.templateTag": "Plantilla",
+      "Proyectos prácticos publicados en GitHub con código modular, contenedores Docker y validación continua en GitHub Actions.",
+    "projects.liveTag": "Open Source",
     "projects.p1Title": "Cloud ETL Data Pipeline",
     "projects.p1Desc":
-      "Pipeline automatizado para ingestar datos desde APIs públicas, transformarlos con Python y SQL, y almacenarlos en un data warehouse en la nube.",
+      "Pipeline ETL en Python que ingesta datos climáticos desde Open-Meteo API, los valida y carga en SQLite con exportación opcional a AWS S3 y consultas analíticas SQL.",
     "projects.p2Title": "AI Knowledge Assistant (RAG)",
     "projects.p2Desc":
-      "Asistente conversacional sobre documentación técnica usando búsqueda semántica, embeddings y una API rápida con FastAPI.",
-    "projects.p3Title": "Infrastructure as Code Starter",
+      "API REST de Retrieval-Augmented Generation con FastAPI, recuperación TF-IDF por similitud coseno, citas verificables y soporte opcional para LLMs.",
+    "projects.p3Title": "AWS IaC Cloud Starter",
     "projects.p3Desc":
-      "Plantilla modular para aprovisionar entornos cloud reproducibles con Terraform, contenedores y despliegues automáticos con GitHub Actions.",
+      "Infraestructura en AWS con Terraform (VPC, S3 Data Lake cifrado, ECR e IAM de mínimo privilegio), microservicio contenedorizado y validación CI en GitHub Actions.",
     "projects.viewRepo": "Ver en GitHub",
 
     "journey.eyebrow": "Formación & Enfoque",
@@ -122,17 +122,17 @@ const translations = {
     "projects.eyebrow": "Portfolio",
     "projects.title": "Featured Projects",
     "projects.desc":
-      "Ready-to-edit template prepared to link your public GitHub repositories as you publish them.",
-    "projects.templateTag": "Template",
+      "Hands-on projects published on GitHub with modular code, Docker containers, and continuous validation via GitHub Actions.",
+    "projects.liveTag": "Open Source",
     "projects.p1Title": "Cloud ETL Data Pipeline",
     "projects.p1Desc":
-      "Automated pipeline to ingest data from public APIs, transform it with Python and SQL, and store it in a cloud data warehouse.",
+      "Python ETL pipeline ingesting live weather data from the Open-Meteo API, validating records into SQLite with optional AWS S3 export and SQL analytics.",
     "projects.p2Title": "AI Knowledge Assistant (RAG)",
     "projects.p2Desc":
-      "Conversational assistant over technical documentation using semantic search, embeddings, and a fast FastAPI backend.",
-    "projects.p3Title": "Infrastructure as Code Starter",
+      "Retrieval-Augmented Generation REST API built with FastAPI, TF-IDF cosine-similarity search, verifiable citations, and optional LLM synthesis.",
+    "projects.p3Title": "AWS IaC Cloud Starter",
     "projects.p3Desc":
-      "Modular template to provision reproducible cloud environments with Terraform, containers, and automated GitHub Actions deployments.",
+      "AWS infrastructure with Terraform (VPC, encrypted S3 Data Lake, ECR & least-privilege IAM), containerized microservice, and GitHub Actions CI validation.",
     "projects.viewRepo": "View on GitHub",
 
     "journey.eyebrow": "Background & Focus",

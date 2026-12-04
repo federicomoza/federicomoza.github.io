@@ -222,29 +222,28 @@
         <span class="section-eyebrow" data-i18n="projects.eyebrow">Portafolio</span>
         <h2 class="section-title" data-i18n="projects.title">Proyectos Destacados</h2>
         <p class="section-desc" data-i18n="projects.desc">
-          Plantilla lista para enlazar tus repositorios públicos de GitHub conforme los vayas publicando.
+          Proyectos prácticos publicados en GitHub con código modular, contenedores Docker y validación continua en GitHub Actions.
         </p>
       </div>
 
-      <!-- EDITABLE: Replace each project card with your real repositories as you publish them -->
       <div class="grid-3">
         <article class="project-card reveal">
           <div class="project-top">
             <span class="badge badge-sky">Data · Cloud</span>
-            <span class="badge badge-muted" data-i18n="projects.templateTag">Plantilla</span>
+            <span class="badge badge-muted" data-i18n="projects.liveTag">Open Source</span>
           </div>
           <h3 data-i18n="projects.p1Title">Cloud ETL Data Pipeline</h3>
           <p data-i18n="projects.p1Desc">
-            Pipeline automatizado para ingestar datos desde APIs públicas, transformarlos con Python y SQL, y almacenarlos en un data warehouse en la nube.
+            Pipeline ETL en Python que ingesta datos climáticos desde Open-Meteo API, los valida y carga en SQLite con exportación opcional a AWS S3 y consultas analíticas SQL.
           </p>
           <div class="chip-list compact">
             <span class="chip">Python</span>
             <span class="chip">SQL</span>
+            <span class="chip">AWS S3</span>
             <span class="chip">Docker</span>
-            <span class="chip">Cloud</span>
           </div>
           <div class="project-links">
-            <a href="https://github.com/federicomoza" target="_blank" rel="noopener noreferrer" class="link-arrow">
+            <a href="https://github.com/federicomoza/cloud-etl-data-pipeline" target="_blank" rel="noopener noreferrer" class="link-arrow">
               <span data-i18n="projects.viewRepo">Ver en GitHub</span> →
             </a>
           </div>
@@ -253,20 +252,20 @@
         <article class="project-card reveal">
           <div class="project-top">
             <span class="badge badge-emerald">AI · Backend</span>
-            <span class="badge badge-muted" data-i18n="projects.templateTag">Plantilla</span>
+            <span class="badge badge-muted" data-i18n="projects.liveTag">Open Source</span>
           </div>
           <h3 data-i18n="projects.p2Title">AI Knowledge Assistant (RAG)</h3>
           <p data-i18n="projects.p2Desc">
-            Asistente conversacional sobre documentación técnica usando búsqueda semántica, embeddings y una API rápida con FastAPI.
+            API REST de Retrieval-Augmented Generation con FastAPI, recuperación TF-IDF por similitud coseno, citas verificables y soporte opcional para LLMs.
           </p>
           <div class="chip-list compact">
             <span class="chip">Python</span>
             <span class="chip">FastAPI</span>
-            <span class="chip">LangChain</span>
-            <span class="chip">LLMs</span>
+            <span class="chip">RAG</span>
+            <span class="chip">Docker</span>
           </div>
           <div class="project-links">
-            <a href="https://github.com/federicomoza" target="_blank" rel="noopener noreferrer" class="link-arrow">
+            <a href="https://github.com/federicomoza/ai-knowledge-assistant-rag" target="_blank" rel="noopener noreferrer" class="link-arrow">
               <span data-i18n="projects.viewRepo">Ver en GitHub</span> →
             </a>
           </div>
@@ -274,20 +273,21 @@
 
         <article class="project-card reveal">
           <div class="project-top">
-            <span class="badge badge-indigo">Cloud · DevOps</span>
-            <span class="badge badge-muted" data-i18n="projects.templateTag">Plantilla</span>
+            <span class="badge badge-indigo">Cloud · AWS</span>
+            <span class="badge badge-muted" data-i18n="projects.liveTag">Open Source</span>
           </div>
-          <h3 data-i18n="projects.p3Title">Infrastructure as Code Starter</h3>
+          <h3 data-i18n="projects.p3Title">AWS IaC Cloud Starter</h3>
           <p data-i18n="projects.p3Desc">
-            Plantilla modular para aprovisionar entornos cloud reproducibles con Terraform, contenedores y despliegues automáticos con GitHub Actions.
+            Infraestructura en AWS con Terraform (VPC, S3 Data Lake cifrado, ECR e IAM de mínimo privilegio), microservicio contenedorizado y validación CI en GitHub Actions.
           </p>
           <div class="chip-list compact">
             <span class="chip">Terraform</span>
+            <span class="chip">AWS</span>
             <span class="chip">Docker</span>
             <span class="chip">GitHub Actions</span>
           </div>
           <div class="project-links">
-            <a href="https://github.com/federicomoza" target="_blank" rel="noopener noreferrer" class="link-arrow">
+            <a href="https://github.com/federicomoza/aws-iac-cloud-starter" target="_blank" rel="noopener noreferrer" class="link-arrow">
               <span data-i18n="projects.viewRepo">Ver en GitHub</span> →
             </a>
           </div>
