@@ -48,6 +48,14 @@ const translations = {
     "projects.desc":
       "Proyectos prácticos publicados en GitHub con código modular, contenedores Docker y validación continua en GitHub Actions.",
     "projects.liveTag": "Open Source",
+    "projects.liveDemoBadge": "Ejecutable en vivo",
+    "projects.tryLive": "🚀 Probar en vivo",
+    "projects.p7Title": "AWS Cost & FinOps Estimator",
+    "projects.p7Desc":
+      "Simulador web interactivo para estimar costos mensuales y anuales en AWS (USD y COP), con presets de arquitectura, recomendaciones FinOps y exportación JSON/CSV.",
+    "projects.p8Title": "AI Data Explorer & Quality Studio",
+    "projects.p8Desc":
+      "Estudio interactivo en el navegador para subir o explorar datasets CSV, auditar Data Quality, visualizar gráficos agrupados y consultar insights en lenguaje natural.",
     "projects.p1Title": "Cloud ETL Data Pipeline",
     "projects.p1Desc":
       "Pipeline ETL en Python que ingesta datos climáticos desde Open-Meteo API, los valida y carga en SQLite con exportación opcional a AWS S3 y consultas analíticas SQL.",
@@ -133,6 +141,14 @@ const translations = {
     "projects.desc":
       "Hands-on projects published on GitHub with modular code, Docker containers, and continuous validation via GitHub Actions.",
     "projects.liveTag": "Open Source",
+    "projects.liveDemoBadge": "Live Interactive",
+    "projects.tryLive": "🚀 Try Live Demo",
+    "projects.p7Title": "AWS Cost & FinOps Estimator",
+    "projects.p7Desc":
+      "Interactive web simulator estimating monthly & annual AWS cloud costs (USD & COP) with architecture presets, FinOps tips, and JSON/CSV export.",
+    "projects.p8Title": "AI Data Explorer & Quality Studio",
+    "projects.p8Desc":
+      "Browser-based analytics studio to explore or upload CSV datasets, run Data Quality audits, render grouped charts, and query NL statistical insights.",
     "projects.p1Title": "Cloud ETL Data Pipeline",
     "projects.p1Desc":
       "Python ETL pipeline ingesting live weather data from the Open-Meteo API, validating records into SQLite with optional AWS S3 export and SQL analytics.",
