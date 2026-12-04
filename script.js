@@ -57,6 +57,15 @@ const translations = {
     "projects.p3Title": "AWS IaC Cloud Starter",
     "projects.p3Desc":
       "Infraestructura en AWS con Terraform (VPC, S3 Data Lake cifrado, ECR e IAM de mínimo privilegio), microservicio contenedorizado y validación CI en GitHub Actions.",
+    "projects.p4Title": "Fintech Transactions API",
+    "projects.p4Desc":
+      "API REST Fintech con FastAPI y ledger SQL: protección de sobregiros, autenticación por API Key, alertas de anomalías financieras y resumen de flujo de caja.",
+    "projects.p5Title": "E-Commerce Data Quality & BI",
+    "projects.p5Desc":
+      "Motor de calidad de datos con cuarentena de registros sucios, modelo dimensional Star Schema en SQL y generación automática de KPIs ejecutivos en COP.",
+    "projects.p6Title": "AWS Serverless Order Processor",
+    "projects.p6Desc":
+      "Procesador de órdenes orientado a eventos con AWS Lambda, SQS + Dead-Letter Queue y plantilla SAM: idempotencia, fallos parciales por lote y logs JSON.",
     "projects.viewRepo": "Ver en GitHub",
 
     "journey.eyebrow": "Formación & Enfoque",
@@ -133,6 +142,15 @@ const translations = {
     "projects.p3Title": "AWS IaC Cloud Starter",
     "projects.p3Desc":
       "AWS infrastructure with Terraform (VPC, encrypted S3 Data Lake, ECR & least-privilege IAM), containerized microservice, and GitHub Actions CI validation.",
+    "projects.p4Title": "Fintech Transactions API",
+    "projects.p4Desc":
+      "Fintech REST API built with FastAPI and SQL ledger: overdraft protection, API-key authentication, financial anomaly flagging, and cash-flow summaries.",
+    "projects.p5Title": "E-Commerce Data Quality & BI",
+    "projects.p5Desc":
+      "Data quality engine with record quarantine, SQL Star Schema dimensional warehouse, and automated executive BI KPI reporting.",
+    "projects.p6Title": "AWS Serverless Order Processor",
+    "projects.p6Desc":
+      "Event-driven AWS Lambda + SQS + DLQ order processor with AWS SAM IaC, idempotency checks, partial batch failure handling, and structured JSON logs.",
     "projects.viewRepo": "View on GitHub",
 
     "journey.eyebrow": "Background & Focus",
