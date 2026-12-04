@@ -1,0 +1,239 @@
+// =====================================================
+// Federico Moza — Bilingual Portfolio Script (ES / EN)
+// =====================================================
+
+const translations = {
+  es: {
+    "nav.about": "Sobre mí",
+    "nav.stack": "Stack",
+    "nav.projects": "Proyectos",
+    "nav.journey": "Trayectoria",
+    "nav.contact": "Contacto",
+
+    "hero.status": "Disponible para oportunidades Junior & proyectos",
+    "hero.greeting": "Hola, soy",
+    "hero.subtitle":
+      "Diseño y construyo soluciones modernas que combinan infraestructura en la nube, ingeniería de datos e inteligencia artificial aplicada. Código limpio, aprendizaje continuo y enfoque práctico.",
+    "hero.ctaProjects": "Ver proyectos",
+    "hero.ctaContact": "Contactarme",
+
+    "about.eyebrow": "Especialidades",
+    "about.title": "Lo que construyo y en lo que me especializo",
+    "about.desc":
+      "Un perfil multidisciplinario orientado a conectar infraestructura en la nube, datos bien estructurados e inteligencia artificial en productos reales.",
+    "about.cloudTitle": "Cloud Engineering",
+    "about.cloudDesc":
+      "Despliegue de servicios en la nube, contenedores con Docker, automatización CI/CD y buenas prácticas de infraestructura como código.",
+    "about.dataTitle": "Data Engineering",
+    "about.dataDesc":
+      "Pipelines ETL/ELT, modelado de datos en SQL, procesamiento con Python y preparación de información lista para analítica y ML.",
+    "about.aiTitle": "AI Engineering",
+    "about.aiDesc":
+      "Integración de modelos de lenguaje (LLMs), arquitecturas RAG, automatización inteligente y prototipado de soluciones de Machine Learning.",
+    "about.devTitle": "Junior Development",
+    "about.devDesc":
+      "Desarrollo de APIs limpias, scripts de automatización y aplicaciones web con control de versiones, documentación clara y enfoque en calidad.",
+
+    "stack.eyebrow": "Herramientas",
+    "stack.title": "Stack Tecnológico",
+    "stack.desc":
+      "Tecnologías base con las que trabajo y continúo profundizando en proyectos prácticos.",
+    "stack.cloud": "Cloud & DevOps",
+    "stack.data": "Data Engineering",
+    "stack.ai": "AI & Machine Learning",
+    "stack.dev": "Desarrollo / Software",
+
+    "projects.eyebrow": "Portafolio",
+    "projects.title": "Proyectos Destacados",
+    "projects.desc":
+      "Plantilla lista para enlazar tus repositorios públicos de GitHub conforme los vayas publicando.",
+    "projects.templateTag": "Plantilla",
+    "projects.p1Title": "Cloud ETL Data Pipeline",
+    "projects.p1Desc":
+      "Pipeline automatizado para ingestar datos desde APIs públicas, transformarlos con Python y SQL, y almacenarlos en un data warehouse en la nube.",
+    "projects.p2Title": "AI Knowledge Assistant (RAG)",
+    "projects.p2Desc":
+      "Asistente conversacional sobre documentación técnica usando búsqueda semántica, embeddings y una API rápida con FastAPI.",
+    "projects.p3Title": "Infrastructure as Code Starter",
+    "projects.p3Desc":
+      "Plantilla modular para aprovisionar entornos cloud reproducibles con Terraform, contenedores y despliegues automáticos con GitHub Actions.",
+    "projects.viewRepo": "Ver en GitHub",
+
+    "journey.eyebrow": "Formación & Enfoque",
+    "journey.title": "Trayectoria y Certificaciones",
+    "journey.t1Date": "Actualidad",
+    "journey.t1Title": "Especialización en Cloud, Data & AI Engineering",
+    "journey.t1Desc":
+      "Construyendo proyectos end-to-end que integran pipelines de datos, servicios cloud containerizados y soluciones con IA generativa.",
+    "journey.t2Date": "En progreso",
+    "journey.t2Title": "Certificaciones Cloud & Data (Plantilla editable)",
+    "journey.t2Desc":
+      "Espacio reservado para agregar tus certificaciones oficiales (AWS, Google Cloud, Azure, Databricks o cursos destacados) y tu formación académica.",
+
+    "contact.eyebrow": "Conectemos",
+    "contact.title": "¿Tienes un proyecto o una oportunidad Junior?",
+    "contact.desc":
+      "Estoy abierto a oportunidades en desarrollo junior, ingeniería cloud, datos e inteligencia artificial. ¡Hablemos!",
+    "contact.emailBtn": "Enviar correo",
+
+    "footer.rights": "Hecho con código limpio y alojado en GitHub Pages.",
+    "footer.top": "Volver arriba ↑"
+  },
+  en: {
+    "nav.about": "About",
+    "nav.stack": "Stack",
+    "nav.projects": "Projects",
+    "nav.journey": "Journey",
+    "nav.contact": "Contact",
+
+    "hero.status": "Open to Junior opportunities & projects",
+    "hero.greeting": "Hi, I'm",
+    "hero.subtitle":
+      "I design and build modern solutions combining cloud infrastructure, data engineering, and applied AI. Clean code, continuous learning, and a practical mindset.",
+    "hero.ctaProjects": "View projects",
+    "hero.ctaContact": "Get in touch",
+
+    "about.eyebrow": "Focus Areas",
+    "about.title": "What I build & specialize in",
+    "about.desc":
+      "A multidisciplinary profile focused on connecting cloud infrastructure, well-structured data, and artificial intelligence into real-world products.",
+    "about.cloudTitle": "Cloud Engineering",
+    "about.cloudDesc":
+      "Cloud service deployments, Docker containerization, CI/CD automation, and Infrastructure as Code best practices.",
+    "about.dataTitle": "Data Engineering",
+    "about.dataDesc":
+      "ETL/ELT pipelines, SQL data modeling, Python data processing, and preparing reliable datasets for analytics and ML.",
+    "about.aiTitle": "AI Engineering",
+    "about.aiDesc":
+      "Large Language Model (LLM) integration, RAG architectures, intelligent automation, and applied Machine Learning prototypes.",
+    "about.devTitle": "Junior Development",
+    "about.devDesc":
+      "Building clean APIs, automation scripts, and web applications with version control, clear documentation, and quality focus.",
+
+    "stack.eyebrow": "Toolkit",
+    "stack.title": "Tech Stack",
+    "stack.desc":
+      "Core technologies I work with and keep sharpening through hands-on projects.",
+    "stack.cloud": "Cloud & DevOps",
+    "stack.data": "Data Engineering",
+    "stack.ai": "AI & Machine Learning",
+    "stack.dev": "Software Development",
+
+    "projects.eyebrow": "Portfolio",
+    "projects.title": "Featured Projects",
+    "projects.desc":
+      "Ready-to-edit template prepared to link your public GitHub repositories as you publish them.",
+    "projects.templateTag": "Template",
+    "projects.p1Title": "Cloud ETL Data Pipeline",
+    "projects.p1Desc":
+      "Automated pipeline to ingest data from public APIs, transform it with Python and SQL, and store it in a cloud data warehouse.",
+    "projects.p2Title": "AI Knowledge Assistant (RAG)",
+    "projects.p2Desc":
+      "Conversational assistant over technical documentation using semantic search, embeddings, and a fast FastAPI backend.",
+    "projects.p3Title": "Infrastructure as Code Starter",
+    "projects.p3Desc":
+      "Modular template to provision reproducible cloud environments with Terraform, containers, and automated GitHub Actions deployments.",
+    "projects.viewRepo": "View on GitHub",
+
+    "journey.eyebrow": "Background & Focus",
+    "journey.title": "Journey & Certifications",
+    "journey.t1Date": "Present",
+    "journey.t1Title": "Focus on Cloud, Data & AI Engineering",
+    "journey.t1Desc":
+      "Building end-to-end projects combining data pipelines, containerized cloud services, and generative AI applications.",
+    "journey.t2Date": "In progress",
+    "journey.t2Title": "Cloud & Data Certifications (Editable template)",
+    "journey.t2Desc":
+      "Reserved space to showcase your official certifications (AWS, Google Cloud, Azure, Databricks, or key courses) and academic background.",
+
+    "contact.eyebrow": "Let's Connect",
+    "contact.title": "Have a project or a Junior role in mind?",
+    "contact.desc":
+      "I'm open to opportunities in junior software development, cloud engineering, data engineering, and AI. Let's talk!",
+    "contact.emailBtn": "Send email",
+
+    "footer.rights": "Built with clean code and hosted on GitHub Pages.",
+    "footer.top": "Back to top ↑"
+  }
+};
+
+// Language handling
+const langToggle = document.getElementById("langToggle");
+const langEs = document.getElementById("langEs");
+const langEn = document.getElementById("langEn");
+
+let currentLang = localStorage.getItem("fm_lang") || "es";
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem("fm_lang", lang);
+  document.documentElement.lang = lang;
+
+  const dict = translations[lang] || translations.es;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) {
+      el.textContent = dict[key];
+    }
+  });
+
+  langEs.classList.toggle("lang-active", lang === "es");
+  langEn.classList.toggle("lang-active", lang === "en");
+}
+
+langToggle.addEventListener("click", () => {
+  applyLanguage(currentLang === "es" ? "en" : "es");
+});
+
+applyLanguage(currentLang);
+
+// Theme handling
+const themeToggle = document.getElementById("themeToggle");
+const sunIcon = document.getElementById("themeIconSun");
+const moonIcon = document.getElementById("themeIconMoon");
+
+let currentTheme = localStorage.getItem("fm_theme") || "dark";
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  localStorage.setItem("fm_theme", theme);
+  document.documentElement.setAttribute("data-theme", theme);
+  sunIcon.classList.toggle("hidden", theme === "dark");
+  moonIcon.classList.toggle("hidden", theme === "light");
+}
+
+themeToggle.addEventListener("click", () => {
+  applyTheme(currentTheme === "dark" ? "light" : "dark");
+});
+
+applyTheme(currentTheme);
+
+// Mobile menu
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+
+// Current year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Scroll reveal
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
