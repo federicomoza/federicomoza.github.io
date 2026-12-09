@@ -83,6 +83,10 @@ const translations = {
     "contact.desc":
       "Disponible para oportunidades Junior en Desarrollo, Cloud (AWS), Data Engineering, Power BI e IA (Colombia o remoto). ¡Conectemos!",
     "contact.copy": "📋 COPIAR EMAIL",
+    "pet.qDemo": "🚀 Mejor demo",
+    "pet.qHire": "💼 Contratar",
+    "pet.qPlay": "🎮 Jugar",
+    "pet.qSleep": "💤 Dormir",
     "footer.rights": "TERMINAL 8-BIT EDITION · GITHUB PAGES",
     "footer.top": "[↑ TOP]"
   },
@@ -166,6 +170,10 @@ const translations = {
     "contact.desc":
       "Open to Junior opportunities in Development, Cloud (AWS), Data Engineering, Power BI & AI (Colombia or remote). Let's connect!",
     "contact.copy": "📋 COPY EMAIL",
+    "pet.qDemo": "🚀 Best demo",
+    "pet.qHire": "💼 Hire me",
+    "pet.qPlay": "🎮 Play",
+    "pet.qSleep": "💤 Sleep",
     "footer.rights": "TERMINAL 8-BIT EDITION · GITHUB PAGES",
     "footer.top": "[↑ TOP]"
   }
@@ -567,3 +575,196 @@ function animateBg() {
 window.addEventListener("resize", resizeBg);
 resizeBg();
 animateBg();
+
+// -----------------------------------------------------
+// 8-Bit Roaming & Responding Virtual Pet (BYTE)
+// -----------------------------------------------------
+const petStage = document.getElementById("petStage");
+const petActor = document.getElementById("petActor");
+const petBubble = document.getElementById("petBubble");
+const petMenu = document.getElementById("petMenu");
+const petSpriteBtn = document.getElementById("petSpriteBtn");
+const petCloseMenu = document.getElementById("petCloseMenu");
+const petChatForm = document.getElementById("petChatForm");
+const petChatInput = document.getElementById("petChatInput");
+const petWakeBtn = document.getElementById("petWakeBtn");
+
+let petX = 40;
+let petTargetX = 240;
+let petPausedUntil = 0;
+let petMenuOpen = false;
+let petSleeping = false;
+let bubbleTimer = null;
+
+function petSay(msg, duration = 4500) {
+  if (petSleeping) return;
+  petBubble.textContent = msg;
+  petBubble.classList.add("visible");
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => {
+    if (!petMenuOpen) petBubble.classList.remove("visible");
+  }, duration);
+}
+
+function petJump() {
+  petActor.classList.remove("jumping");
+  void petActor.offsetWidth;
+  petActor.classList.add("jumping");
+  playBeep(660, 0.05);
+  setTimeout(() => playBeep(880, 0.06), 70);
+  const rect = petSpriteBtn.getBoundingClientRect();
+  spawnPixelBurst(rect.left + rect.width / 2, rect.top + 10);
+}
+
+function pickNewPetTarget() {
+  const margin = 90;
+  const maxX = Math.max(margin + 20, window.innerWidth - margin - 60);
+  petTargetX = margin + Math.random() * (maxX - margin);
+}
+
+function updatePetMovement() {
+  if (!petSleeping && !petMenuOpen && Date.now() > petPausedUntil) {
+    const dx = petTargetX - petX;
+    if (Math.abs(dx) < 6) {
+      petActor.classList.remove("walking");
+      petPausedUntil = Date.now() + 1800 + Math.random() * 2400;
+      pickNewPetTarget();
+    } else {
+      const speed = 1.15;
+      petX += Math.sign(dx) * speed;
+      petActor.classList.add("walking");
+      petActor.classList.toggle("facing-left", dx < 0);
+    }
+  } else {
+    petActor.classList.remove("walking");
+  }
+
+  const maxClamp = Math.max(20, window.innerWidth - 90);
+  petX = Math.min(maxClamp, Math.max(20, petX));
+  petActor.style.left = `${Math.round(petX)}px`;
+  requestAnimationFrame(updatePetMovement);
+}
+
+function petReply(rawText) {
+  const q = rawText.trim().toLowerCase();
+  const isEs = currentLang === "es";
+  petJump();
+
+  if (q.includes("hola") || q.includes("hi") || q.includes("hello")) {
+    return isEs
+      ? "¡Bip bup! Hola 👋 Soy BYTE. Pregúntame por proyectos, AWS, Power BI o contacto."
+      : "Beep boop! Hi 👋 I'm BYTE. Ask me about projects, AWS, Power BI, or contact!";
+  }
+  if (q.includes("power") || q.includes("bi") || q.includes("dax")) {
+    return isEs
+      ? "📊 El proyecto de Power BI trae Modelo Estrella Kimball, DAX (YoY %, ABC Pareto) y demo en vivo."
+      : "📊 The Power BI project includes a Kimball Star Schema, DAX (YoY %, ABC Pareto) & live demo!";
+  }
+  if (q.includes("aws") || q.includes("cloud") || q.includes("nube")) {
+    return isEs
+      ? "☁️ Prueba el Simulador 60fps de AWS + AI o la calculadora FinOps en la sección de proyectos."
+      : "☁️ Try the 60fps AWS + AI Simulator or FinOps Cost Estimator in the Projects carousel!";
+  }
+  if (q.includes("proyect") || q.includes("demo")) {
+    return isEs
+      ? "🚀 Hay 10 repos y 4 apps ejecutables en vivo. ¡Usa 👁 PREVIEW para probarlas aquí mismo!"
+      : "🚀 10 repos & 4 live browser apps! Click 👁 PREVIEW to test them right here.";
+  }
+  if (q.includes("uni") || q.includes("educa") || q.includes("sergio")) {
+    return isEs
+      ? "🎓 Federico estudia en la Universidad Sergio Arboleda y participa en Semillero de Investigación."
+      : "🎓 Federico studies at Universidad Sergio Arboleda and joins an Academic Research Group.";
+  }
+  if (q.includes("contact") || q.includes("mail") || q.includes("linkedin") || q.includes("contrat")) {
+    return isEs
+      ? "💼 Escríbele a fedemolano@gmail.com o conecta en linkedin.com/in/federico-molano"
+      : "💼 Reach out at fedemolano@gmail.com or linkedin.com/in/federico-molano";
+  }
+  return isEs
+    ? "🤖 ¡Interesante! Prueba escribir 'proyectos', 'aws', 'power bi' o 'contacto'."
+    : "🤖 Cool! Try asking about 'projects', 'aws', 'power bi', or 'contact'.";
+}
+
+petSpriteBtn.addEventListener("click", () => {
+  petMenuOpen = !petMenuOpen;
+  petMenu.classList.toggle("hidden-pet-menu", !petMenuOpen);
+  petJump();
+  if (petMenuOpen) {
+    petSay(
+      currentLang === "es"
+        ? "¡Hola! ¿Qué quieres explorar del portafolio?"
+        : "Hi! What would you like to explore?",
+      6000
+    );
+    petChatInput.focus();
+  }
+});
+
+petCloseMenu.addEventListener("click", () => {
+  petMenuOpen = false;
+  petMenu.classList.add("hidden-pet-menu");
+  petBubble.classList.remove("visible");
+});
+
+document.querySelectorAll("[data-pet-action]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const act = btn.dataset.petAction;
+    if (act === "demo") {
+      petSay(petReply("demo"), 5500);
+      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+    } else if (act === "hire") {
+      petSay(petReply("contacto"), 5500);
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    } else if (act === "jump") {
+      petJump();
+      petSay(currentLang === "es" ? "✨ ¡+100 XP! ¡Gracias por jugar!" : "✨ +100 XP! Thanks for playing!", 3500);
+    } else if (act === "sleep") {
+      petSleeping = true;
+      petMenuOpen = false;
+      petMenu.classList.add("hidden-pet-menu");
+      petStage.classList.add("hidden-pet-menu");
+      petWakeBtn.classList.remove("hidden-pet-menu");
+    }
+  });
+});
+
+petWakeBtn.addEventListener("click", () => {
+  petSleeping = false;
+  petStage.classList.remove("hidden-pet-menu");
+  petWakeBtn.classList.add("hidden-pet-menu");
+  petJump();
+  petSay(currentLang === "es" ? "⚡ ¡BYTE ha despertado!" : "⚡ BYTE is back online!", 3500);
+});
+
+petChatForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const txt = petChatInput.value.trim();
+  if (!txt) return;
+  petSay(petReply(txt), 6000);
+  petChatInput.value = "";
+});
+
+// Contextual pet reactions to user interactions on the page
+document.querySelectorAll("[data-open-preview]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    petSay(
+      currentLang === "es"
+        ? "⚡ ¡Abriendo demo interactiva en vivo!"
+        : "⚡ Launching live interactive preview!",
+      3500
+    );
+  });
+});
+
+// Initial welcome greeting
+setTimeout(() => {
+  petSay(
+    currentLang === "es"
+      ? "¡Hola! Soy BYTE 🤖 Haz clic en mí para chatear"
+      : "Hi! I'm BYTE 🤖 Click me to chat!",
+    5000
+  );
+}, 900);
+
+pickNewPetTarget();
+updatePetMovement();

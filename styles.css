@@ -759,6 +759,195 @@ body.crt-on .crt-overlay {
   display: block;
 }
 
+/* =====================================================
+   8-Bit Roaming Virtual Pet Companion (BYTE)
+   ===================================================== */
+.pet-stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 0;
+  z-index: 95;
+  pointer-events: none;
+}
+
+.pet-actor {
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.pet-sprite-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 157, 0.35));
+  transition: transform 0.12s steps(2);
+}
+
+.pet-sprite-btn:hover {
+  transform: scale(1.12);
+}
+
+.pet-svg {
+  width: 48px;
+  height: 48px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.pet-actor.facing-left .pet-svg {
+  transform: scaleX(-1);
+}
+
+.pet-actor.walking .pet-svg {
+  animation: petBob 0.34s steps(2) infinite;
+}
+
+.pet-actor.jumping .pet-sprite-btn {
+  animation: petJump 0.48s steps(4);
+}
+
+@keyframes petBob {
+  0% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+  100% { translate: 0 0; }
+}
+
+@keyframes petJump {
+  0% { translate: 0 0; }
+  45% { translate: 0 -24px; }
+  100% { translate: 0 0; }
+}
+
+.pet-bubble {
+  max-width: 235px;
+  margin-bottom: 6px;
+  padding: 0.42rem 0.65rem;
+  background: #0a1220;
+  border: 2px solid var(--green);
+  box-shadow: 4px 4px 0 #020408;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.pet-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pet-menu {
+  width: 255px;
+  margin-bottom: 8px;
+  background: #09101c;
+  border: 2px solid var(--cyan);
+  box-shadow: 5px 5px 0 #020408;
+  padding: 0.6rem;
+}
+
+.hidden-pet-menu {
+  display: none !important;
+}
+
+.pet-menu-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  color: var(--amber);
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.pet-mini-x {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.7rem;
+  padding: 0.08rem 0.35rem;
+}
+
+.pet-quick-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.pet-q {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.3rem 0.4rem;
+  background: #0f1a2b;
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  cursor: pointer;
+}
+
+.pet-q:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.pet-chat-form {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.pet-chat-form input {
+  flex: 1;
+  min-width: 0;
+  background: #05080d;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.45rem;
+  outline: none;
+}
+
+.pet-chat-form button {
+  background: rgba(0, 255, 157, 0.16);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-weight: 700;
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+}
+
+.pet-wake-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 95;
+  font-family: var(--font-pixel);
+  font-size: 0.52rem;
+  padding: 0.5rem 0.75rem;
+  background: #0a1220;
+  color: var(--green);
+  border: 2px solid var(--green);
+  box-shadow: 4px 4px 0 #020408;
+  cursor: pointer;
+}
+
 /* Grids & 8-Bit Cards */
 .grid-4 {
   display: grid;
