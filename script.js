@@ -83,10 +83,14 @@ const translations = {
     "contact.desc":
       "Disponible para oportunidades Junior en Desarrollo, Cloud (AWS), Data Engineering, Power BI e IA (Colombia o remoto). ¡Conectemos!",
     "contact.copy": "📋 COPIAR EMAIL",
-    "pet.qDemo": "🚀 Mejor demo",
-    "pet.qHire": "💼 Contratar",
-    "pet.qPlay": "🎮 Jugar",
-    "pet.qSleep": "💤 Dormir",
+    "pet.aWave": "👋 Saludar",
+    "pet.aCoffee": "☕ Café",
+    "pet.aWork": "💻 Code",
+    "pet.aJump": "🎮 Saltar",
+    "pet.aSleep": "💤 Dormir",
+    "pet.qProjects": "Proyectos",
+    "pet.qStudy": "Estudios",
+    "pet.qContact": "Contacto",
     "footer.rights": "TERMINAL 8-BIT EDITION · GITHUB PAGES",
     "footer.top": "[↑ TOP]"
   },
@@ -170,10 +174,14 @@ const translations = {
     "contact.desc":
       "Open to Junior opportunities in Development, Cloud (AWS), Data Engineering, Power BI & AI (Colombia or remote). Let's connect!",
     "contact.copy": "📋 COPY EMAIL",
-    "pet.qDemo": "🚀 Best demo",
-    "pet.qHire": "💼 Hire me",
-    "pet.qPlay": "🎮 Play",
-    "pet.qSleep": "💤 Sleep",
+    "pet.aWave": "👋 Wave",
+    "pet.aCoffee": "☕ Coffee",
+    "pet.aWork": "💻 Code",
+    "pet.aJump": "🎮 Jump",
+    "pet.aSleep": "💤 Sleep",
+    "pet.qProjects": "Projects",
+    "pet.qStudy": "Education",
+    "pet.qContact": "Contact",
     "footer.rights": "TERMINAL 8-BIT EDITION · GITHUB PAGES",
     "footer.top": "[↑ TOP]"
   }
@@ -577,27 +585,58 @@ resizeBg();
 animateBg();
 
 // -----------------------------------------------------
-// 8-Bit Roaming & Responding Virtual Pet (BYTE)
+// 8-Bit Roaming & Responding Mini-Federico (Sprite Sheet + Chatbot)
 // -----------------------------------------------------
-const petStage = document.getElementById("petStage");
 const petActor = document.getElementById("petActor");
 const petBubble = document.getElementById("petBubble");
 const petMenu = document.getElementById("petMenu");
 const petSpriteBtn = document.getElementById("petSpriteBtn");
+const petSprite = document.getElementById("petSprite");
 const petCloseMenu = document.getElementById("petCloseMenu");
+const petChatLog = document.getElementById("petChatLog");
 const petChatForm = document.getElementById("petChatForm");
 const petChatInput = document.getElementById("petChatInput");
-const petWakeBtn = document.getElementById("petWakeBtn");
 
-let petX = 40;
-let petTargetX = 240;
-let petPausedUntil = 0;
+const PET_ANIMS = {
+  idle: { row: 0, frames: [0, 0, 0, 0, 0, 1, 2, 3], fps: 5, loop: true },
+  walk: { row: 1, frames: [0, 1, 2, 3, 4], fps: 9, loop: true },
+  wave: { row: 2, frames: [0, 1, 2, 1, 2, 3], fps: 7, loop: false },
+  jump: { row: 3, frames: [0, 1, 2, 1, 3], fps: 8, loop: false },
+  sleep: { row: 4, frames: [0, 1, 2, 1, 2], fps: 2.5, loop: true },
+  wake: { row: 4, frames: [3, 4, 0], fps: 5, loop: false },
+  coffee: { row: 5, frames: [0, 1, 2, 2, 3, 4, 0], fps: 4.5, loop: false },
+  work: { row: 6, frames: [0, 1, 2, 3, 1, 2, 3], fps: 4.5, loop: true },
+};
+
+let currentAnim = "idle";
+let animFrameIdx = 0;
+let lastFrameTs = 0;
+let animOnDone = null;
+let petX = 48;
+let petTargetX = 260;
+let petState = "wave"; // idle | walk | action | sleep
+let stateUntil = Date.now() + 2600;
 let petMenuOpen = false;
-let petSleeping = false;
 let bubbleTimer = null;
 
+function setSpriteCell(row, col) {
+  const xPct = (col / 4) * 100;
+  const yPct = (row / 6) * 100;
+  petSprite.style.backgroundPosition = `${xPct}% ${yPct}%`;
+}
+
+function playPetAnim(name, onDone = null) {
+  if (!PET_ANIMS[name]) return;
+  if (currentAnim === name && PET_ANIMS[name].loop && !onDone) return;
+  currentAnim = name;
+  animFrameIdx = 0;
+  lastFrameTs = 0;
+  animOnDone = onDone;
+  const spec = PET_ANIMS[name];
+  setSpriteCell(spec.row, spec.frames[0]);
+}
+
 function petSay(msg, duration = 4500) {
-  if (petSleeping) return;
   petBubble.textContent = msg;
   petBubble.classList.add("visible");
   clearTimeout(bubbleTimer);
@@ -606,96 +645,169 @@ function petSay(msg, duration = 4500) {
   }, duration);
 }
 
-function petJump() {
-  petActor.classList.remove("jumping");
-  void petActor.offsetWidth;
-  petActor.classList.add("jumping");
-  playBeep(660, 0.05);
-  setTimeout(() => playBeep(880, 0.06), 70);
-  const rect = petSpriteBtn.getBoundingClientRect();
-  spawnPixelBurst(rect.left + rect.width / 2, rect.top + 10);
+function addChatMessage(sender, text) {
+  const div = document.createElement("div");
+  div.className = `pet-msg ${sender === "user" ? "pet-msg-user" : "pet-msg-bot"}`;
+  div.textContent = text;
+  petChatLog.appendChild(div);
+  petChatLog.scrollTop = petChatLog.scrollHeight;
 }
 
 function pickNewPetTarget() {
-  const margin = 90;
-  const maxX = Math.max(margin + 20, window.innerWidth - margin - 60);
+  const margin = 80;
+  const maxX = Math.max(margin + 40, window.innerWidth - margin - 100);
   petTargetX = margin + Math.random() * (maxX - margin);
 }
 
-function updatePetMovement() {
-  if (!petSleeping && !petMenuOpen && Date.now() > petPausedUntil) {
-    const dx = petTargetX - petX;
-    if (Math.abs(dx) < 6) {
-      petActor.classList.remove("walking");
-      petPausedUntil = Date.now() + 1800 + Math.random() * 2400;
-      pickNewPetTarget();
-    } else {
-      const speed = 1.15;
-      petX += Math.sign(dx) * speed;
-      petActor.classList.add("walking");
-      petActor.classList.toggle("facing-left", dx < 0);
-    }
-  } else {
-    petActor.classList.remove("walking");
+function triggerManualAnim(name) {
+  petState = name === "sleep" ? "sleep" : "action";
+  if (name === "sleep") {
+    playPetAnim("sleep");
+    petSay(currentLang === "es" ? "💤 zZz... Haz clic en mí para despertarme" : "💤 zZz... Click me to wake up", 4500);
+    return;
   }
 
-  const maxClamp = Math.max(20, window.innerWidth - 90);
-  petX = Math.min(maxClamp, Math.max(20, petX));
-  petActor.style.left = `${Math.round(petX)}px`;
-  requestAnimationFrame(updatePetMovement);
+  if (name === "jump") {
+    playBeep(660, 0.05);
+    setTimeout(() => playBeep(880, 0.06), 70);
+    const rect = petSpriteBtn.getBoundingClientRect();
+    spawnPixelBurst(rect.left + rect.width / 2, rect.top + 16);
+  } else {
+    playBeep(560, 0.05);
+  }
+
+  const duration = name === "work" ? 4200 : 1800;
+  stateUntil = Date.now() + duration;
+  playPetAnim(name, () => {
+    if (petState !== "sleep") {
+      petState = "idle";
+      playPetAnim("idle");
+    }
+  });
 }
 
-function petReply(rawText) {
+function getPetResponse(rawText) {
   const q = rawText.trim().toLowerCase();
   const isEs = currentLang === "es";
-  petJump();
 
-  if (q.includes("hola") || q.includes("hi") || q.includes("hello")) {
-    return isEs
-      ? "¡Bip bup! Hola 👋 Soy BYTE. Pregúntame por proyectos, AWS, Power BI o contacto."
-      : "Beep boop! Hi 👋 I'm BYTE. Ask me about projects, AWS, Power BI, or contact!";
+  if (q.includes("hola") || q.includes("hi") || q.includes("hello") || q.includes("buenas")) {
+    return {
+      anim: "wave",
+      text: isEs
+        ? "¡Hola! Soy Mini-Federico 👋 Bienvenido a mi portafolio. Pregúntame por mis proyectos, AWS, Power BI o estudios."
+        : "Hi! I'm Mini-Federico 👋 Welcome to my portfolio! Ask me about my projects, AWS, Power BI, or education.",
+    };
   }
-  if (q.includes("power") || q.includes("bi") || q.includes("dax")) {
-    return isEs
-      ? "📊 El proyecto de Power BI trae Modelo Estrella Kimball, DAX (YoY %, ABC Pareto) y demo en vivo."
-      : "📊 The Power BI project includes a Kimball Star Schema, DAX (YoY %, ABC Pareto) & live demo!";
+  if (q.includes("cafe") || q.includes("café") || q.includes("coffee")) {
+    return {
+      anim: "coffee",
+      text: isEs
+        ? "☕ Un buen café colombiano antes de desplegar en AWS y revisar DAX."
+        : "☕ Fueling up with Colombian coffee before deploying to AWS!",
+    };
   }
-  if (q.includes("aws") || q.includes("cloud") || q.includes("nube")) {
-    return isEs
-      ? "☁️ Prueba el Simulador 60fps de AWS + AI o la calculadora FinOps en la sección de proyectos."
-      : "☁️ Try the 60fps AWS + AI Simulator or FinOps Cost Estimator in the Projects carousel!";
+  if (q.includes("power") || q.includes("bi") || q.includes("dax") || q.includes("data") || q.includes("etl")) {
+    return {
+      anim: "work",
+      text: isEs
+        ? "📊 Tengo un proyecto experto de Power BI (Kimball Star Schema, YoY %, ABC Pareto con RANKX, Power Query M) y pipelines ETL en Python/SQL. ¡Pruébalo con 👁 PREVIEW!"
+        : "📊 Check out my expert Power BI project (Kimball Star Schema, YoY %, ABC Pareto via RANKX, Power Query M) & Python/SQL ETL pipelines!",
+    };
   }
-  if (q.includes("proyect") || q.includes("demo")) {
-    return isEs
-      ? "🚀 Hay 10 repos y 4 apps ejecutables en vivo. ¡Usa 👁 PREVIEW para probarlas aquí mismo!"
-      : "🚀 10 repos & 4 live browser apps! Click 👁 PREVIEW to test them right here.";
+  if (q.includes("aws") || q.includes("cloud") || q.includes("nube") || q.includes("terraform") || q.includes("docker")) {
+    return {
+      anim: "work",
+      text: isEs
+        ? "☁️ Trabajo con AWS (Lambda, SQS, S3, VPC, ECR), Terraform y Docker. Prueba el Simulador 60fps o la Calculadora FinOps arriba."
+        : "☁️ I build with AWS (Lambda, SQS, S3, VPC, ECR), Terraform & Docker. Try the 60fps Simulator or FinOps Estimator above!",
+    };
   }
-  if (q.includes("uni") || q.includes("educa") || q.includes("sergio")) {
-    return isEs
-      ? "🎓 Federico estudia en la Universidad Sergio Arboleda y participa en Semillero de Investigación."
-      : "🎓 Federico studies at Universidad Sergio Arboleda and joins an Academic Research Group.";
+  if (q.includes("ai") || q.includes("ia") || q.includes("rag") || q.includes("llm")) {
+    return {
+      anim: "work",
+      text: isEs
+        ? "🤖 Construí un asistente RAG con FastAPI + TF-IDF y citas verificables, además del estudio interactivo AI Data Explorer."
+        : "🤖 I built a FastAPI RAG Knowledge Assistant with verifiable citations plus the interactive AI Data Explorer Studio!",
+    };
   }
-  if (q.includes("contact") || q.includes("mail") || q.includes("linkedin") || q.includes("contrat")) {
-    return isEs
-      ? "💼 Escríbele a fedemolano@gmail.com o conecta en linkedin.com/in/federico-molano"
-      : "💼 Reach out at fedemolano@gmail.com or linkedin.com/in/federico-molano";
+  if (q.includes("proyect") || q.includes("demo") || q.includes("portafolio")) {
+    return {
+      anim: "jump",
+      text: isEs
+        ? "🚀 Tengo 10 repos en GitHub y 4 apps ejecutables directo aquí con 👁 PREVIEW (Simulador AWS, Power BI, FinOps y AI Data Studio)."
+        : "🚀 10 GitHub repos & 4 live browser apps you can run right here via 👁 PREVIEW!",
+    };
   }
-  return isEs
-    ? "🤖 ¡Interesante! Prueba escribir 'proyectos', 'aws', 'power bi' o 'contacto'."
-    : "🤖 Cool! Try asking about 'projects', 'aws', 'power bi', or 'contact'.";
+  if (q.includes("uni") || q.includes("educa") || q.includes("estudio") || q.includes("sergio") || q.includes("semillero")) {
+    return {
+      anim: "wave",
+      text: isEs
+        ? "🎓 Estudio en la Universidad Sergio Arboleda, participo en Semillero de Investigación y desarrollo proyectos independientes."
+        : "🎓 I study at Universidad Sergio Arboleda, participate in an Academic Research Group, and build independent Cloud/Data/AI projects.",
+    };
+  }
+  if (q.includes("contact") || q.includes("mail") || q.includes("correo") || q.includes("linkedin") || q.includes("contrat") || q.includes("hire")) {
+    return {
+      anim: "jump",
+      text: isEs
+        ? "💼 ¡Hablemos! Escríbeme a fedemolano@gmail.com o conecta en linkedin.com/in/federico-molano"
+        : "💼 Let's connect! Email fedemolano@gmail.com or reach out at linkedin.com/in/federico-molano",
+    };
+  }
+  if (q.includes("dormir") || q.includes("sleep")) {
+    return {
+      anim: "sleep",
+      text: isEs ? "💤 Hora de una siesta rápida... Haz clic en mí para despertar." : "💤 Power nap time... Click me whenever you want to wake me up!",
+    };
+  }
+  if (q.includes("chiste") || q.includes("joke")) {
+    return {
+      anim: "jump",
+      text: isEs
+        ? "😄 ¿Por qué el Data Engineer cruzó la calle? ¡Para hacer JOIN con el otro lado!"
+        : "😄 Why did the Data Engineer cross the road? To JOIN the other table!",
+    };
+  }
+  return {
+    anim: "idle",
+    text: isEs
+      ? "🤖 Pregúntame por: proyectos, AWS, Power BI, IA, estudios, café o contacto."
+      : "🤖 Ask me about: projects, AWS, Power BI, AI, education, coffee, or contact!",
+  };
 }
 
-petSpriteBtn.addEventListener("click", () => {
+function handleUserChat(txt) {
+  const clean = txt.trim();
+  if (!clean) return;
+  addChatMessage("user", clean);
+  const res = getPetResponse(clean);
+  addChatMessage("bot", res.text);
+  petSay(res.text, 5200);
+  triggerManualAnim(res.anim);
+}
+
+petSpriteBtn.addEventListener("click", (e) => {
+  if (petState === "sleep") {
+    petState = "action";
+    stateUntil = Date.now() + 1600;
+    playBeep(700, 0.06);
+    spawnPixelBurst(e.clientX, e.clientY);
+    playPetAnim("wake", () => {
+      petState = "idle";
+      playPetAnim("idle");
+    });
+    const wakeMsg = currentLang === "es" ? "⚡ ¡Despierto y listo para programar!" : "⚡ Awake and ready to build!";
+    petSay(wakeMsg, 4000);
+    addChatMessage("bot", wakeMsg);
+    return;
+  }
+
   petMenuOpen = !petMenuOpen;
   petMenu.classList.toggle("hidden-pet-menu", !petMenuOpen);
-  petJump();
   if (petMenuOpen) {
-    petSay(
-      currentLang === "es"
-        ? "¡Hola! ¿Qué quieres explorar del portafolio?"
-        : "Hi! What would you like to explore?",
-      6000
-    );
+    petState = "idle";
+    playPetAnim("wave", () => playPetAnim("idle"));
+    petSay(currentLang === "es" ? "¿En qué te ayudo hoy?" : "How can I help you?", 4500);
     petChatInput.focus();
   }
 });
@@ -704,67 +816,135 @@ petCloseMenu.addEventListener("click", () => {
   petMenuOpen = false;
   petMenu.classList.add("hidden-pet-menu");
   petBubble.classList.remove("visible");
+  if (petState !== "sleep") {
+    stateUntil = Date.now() + 1200;
+  }
 });
 
-document.querySelectorAll("[data-pet-action]").forEach((btn) => {
+document.querySelectorAll("[data-pet-anim]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const act = btn.dataset.petAction;
-    if (act === "demo") {
-      petSay(petReply("demo"), 5500);
-      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-    } else if (act === "hire") {
-      petSay(petReply("contacto"), 5500);
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-    } else if (act === "jump") {
-      petJump();
-      petSay(currentLang === "es" ? "✨ ¡+100 XP! ¡Gracias por jugar!" : "✨ +100 XP! Thanks for playing!", 3500);
-    } else if (act === "sleep") {
-      petSleeping = true;
-      petMenuOpen = false;
-      petMenu.classList.add("hidden-pet-menu");
-      petStage.classList.add("hidden-pet-menu");
-      petWakeBtn.classList.remove("hidden-pet-menu");
-    }
+    const anim = btn.dataset.petAnim;
+    triggerManualAnim(anim);
+    if (anim === "coffee") petSay(getPetResponse("coffee").text, 4000);
+    if (anim === "work") petSay(currentLang === "es" ? "💻 Programando pipelines y DAX..." : "💻 Coding pipelines & DAX...", 4000);
+    if (anim === "wave") petSay(currentLang === "es" ? "👋 ¡Hola! Qué bueno verte por aquí." : "👋 Hi there! Great to see you.", 3500);
+    if (anim === "jump") petSay("✨ +100 XP!", 3000);
   });
 });
 
-petWakeBtn.addEventListener("click", () => {
-  petSleeping = false;
-  petStage.classList.remove("hidden-pet-menu");
-  petWakeBtn.classList.add("hidden-pet-menu");
-  petJump();
-  petSay(currentLang === "es" ? "⚡ ¡BYTE ha despertado!" : "⚡ BYTE is back online!", 3500);
+document.querySelectorAll("[data-pet-topic]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    handleUserChat(btn.dataset.petTopic);
+  });
 });
 
 petChatForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const txt = petChatInput.value.trim();
-  if (!txt) return;
-  petSay(petReply(txt), 6000);
+  handleUserChat(petChatInput.value);
   petChatInput.value = "";
 });
 
-// Contextual pet reactions to user interactions on the page
+// Contextual reactions to page buttons
 document.querySelectorAll("[data-open-preview]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    petSay(
-      currentLang === "es"
-        ? "⚡ ¡Abriendo demo interactiva en vivo!"
-        : "⚡ Launching live interactive preview!",
-      3500
-    );
+    if (petState === "sleep") return;
+    triggerManualAnim("jump");
+    petSay(currentLang === "es" ? "⚡ ¡Abriendo demo en vivo!" : "⚡ Launching live demo!", 3500);
   });
 });
 
-// Initial welcome greeting
+document.getElementById("copyEmailBtn")?.addEventListener("click", () => {
+  if (petState === "sleep") return;
+  triggerManualAnim("wave");
+  petSay(currentLang === "es" ? "✉ ¡Email copiado! Escríbeme cuando quieras." : "✉ Email copied! Feel free to reach out.", 3500);
+});
+
+function petLoop(ts) {
+  // 1. Sprite frame advance
+  const spec = PET_ANIMS[currentAnim];
+  const interval = 1000 / spec.fps;
+  if (!lastFrameTs || ts - lastFrameTs >= interval) {
+    lastFrameTs = ts;
+    setSpriteCell(spec.row, spec.frames[animFrameIdx]);
+    animFrameIdx += 1;
+    if (animFrameIdx >= spec.frames.length) {
+      if (spec.loop) {
+        animFrameIdx = 0;
+      } else {
+        animFrameIdx = spec.frames.length - 1;
+        const cb = animOnDone;
+        animOnDone = null;
+        if (cb) cb();
+      }
+    }
+  }
+
+  // 2. Autonomous virtual pet roaming & mood switching
+  const now = Date.now();
+  if (petState !== "sleep" && !petMenuOpen) {
+    if (petState === "walk") {
+      const dx = petTargetX - petX;
+      if (Math.abs(dx) < 6) {
+        // Arrived: pause and pick a lively idle/coffee/work/wave behavior
+        const roll = Math.random();
+        if (roll < 0.28) {
+          petState = "action";
+          stateUntil = now + 2600;
+          playPetAnim("coffee", () => {
+            petState = "idle";
+            playPetAnim("idle");
+          });
+          petSay(currentLang === "es" ? "☕ Pausa de café..." : "☕ Coffee break...", 2800);
+        } else if (roll < 0.52) {
+          petState = "action";
+          stateUntil = now + 3800;
+          playPetAnim("work");
+          petSay(currentLang === "es" ? "💻 Revisando código y DAX..." : "💻 Reviewing code & DAX...", 3200);
+        } else {
+          petState = "idle";
+          stateUntil = now + 2200 + Math.random() * 1800;
+          playPetAnim("idle");
+        }
+      } else {
+        petX += Math.sign(dx) * 1.25;
+        petActor.classList.toggle("facing-left", dx < 0);
+        playPetAnim("walk");
+      }
+    } else if (now > stateUntil) {
+      pickNewPetTarget();
+      petState = "walk";
+      playPetAnim("walk");
+    }
+  }
+
+  const maxClamp = Math.max(20, window.innerWidth - 110);
+  petX = Math.min(maxClamp, Math.max(20, petX));
+  petActor.style.left = `${Math.round(petX)}px`;
+
+  requestAnimationFrame(petLoop);
+}
+
+// Initial chat seed & welcome wave
+addChatMessage(
+  "bot",
+  currentLang === "es"
+    ? "¡Hola! Soy Mini-Federico 🤖 Pregúntame sobre mis proyectos, AWS, Power BI o contacto."
+    : "Hi! I'm Mini-Federico 🤖 Ask me about my projects, AWS, Power BI, or contact info."
+);
+playPetAnim("wave", () => {
+  if (petState !== "sleep") {
+    petState = "idle";
+    playPetAnim("idle");
+  }
+});
 setTimeout(() => {
   petSay(
     currentLang === "es"
-      ? "¡Hola! Soy BYTE 🤖 Haz clic en mí para chatear"
-      : "Hi! I'm BYTE 🤖 Click me to chat!",
-    5000
+      ? "¡Hola! Soy Mini-Federico 👋 Haz clic en mí"
+      : "Hi! I'm Mini-Federico 👋 Click me!",
+    4500
   );
-}, 900);
+}, 600);
 
 pickNewPetTarget();
-updatePetMovement();
+requestAnimationFrame(petLoop);

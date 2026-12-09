@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body class="crt-on">
   <!-- Subtle CRT Scanlines Overlay -->
@@ -670,58 +670,43 @@
     </div>
   </div>
 
-  <!-- 8-Bit Roaming Virtual Pet Companion (BYTE) -->
+  <!-- 8-Bit Roaming Virtual Pet & Mini Chatbot (Mini-Federico / FEDE_BOT.EXE) -->
   <div id="petStage" class="pet-stage" aria-live="polite">
     <div id="petActor" class="pet-actor">
-      <div id="petBubble" class="pet-bubble">¡Hola! Soy BYTE 🤖 Haz clic en mí</div>
+      <div id="petBubble" class="pet-bubble">¡Hola! Soy Mini-Federico 👋 Haz clic en mí</div>
 
-      <div id="petMenu" class="pet-menu hidden-pet-menu" role="dialog" aria-label="BYTE Virtual Pet Chat">
+      <div id="petMenu" class="pet-menu hidden-pet-menu" role="dialog" aria-label="Mini-Federico Chatbot">
         <div class="pet-menu-head">
-          <span>BYTE_PET.EXE · LVL 99</span>
+          <span>FEDE_BOT.EXE · MINI FEDE</span>
           <button id="petCloseMenu" class="pet-mini-x" type="button" aria-label="Close">✕</button>
         </div>
+        <div id="petChatLog" class="pet-chat-log" aria-live="polite"></div>
+        <div class="pet-action-bar">
+          <button class="pet-act" data-pet-anim="wave" type="button" data-i18n="pet.aWave">👋 Saludar</button>
+          <button class="pet-act" data-pet-anim="coffee" type="button" data-i18n="pet.aCoffee">☕ Café</button>
+          <button class="pet-act" data-pet-anim="work" type="button" data-i18n="pet.aWork">💻 Code</button>
+          <button class="pet-act" data-pet-anim="jump" type="button" data-i18n="pet.aJump">🎮 Saltar</button>
+          <button class="pet-act" data-pet-anim="sleep" type="button" data-i18n="pet.aSleep">💤 Dormir</button>
+        </div>
         <div class="pet-quick-btns">
-          <button class="pet-q" data-pet-action="demo" type="button" data-i18n="pet.qDemo">🚀 Mejor demo</button>
-          <button class="pet-q" data-pet-action="hire" type="button" data-i18n="pet.qHire">💼 Contratar</button>
-          <button class="pet-q" data-pet-action="jump" type="button" data-i18n="pet.qPlay">🎮 Jugar</button>
-          <button class="pet-q" data-pet-action="sleep" type="button" data-i18n="pet.qSleep">💤 Dormir</button>
+          <button class="pet-q" data-pet-topic="proyectos" type="button" data-i18n="pet.qProjects">Proyectos</button>
+          <button class="pet-q" data-pet-topic="aws" type="button">AWS</button>
+          <button class="pet-q" data-pet-topic="power bi" type="button">Power BI</button>
+          <button class="pet-q" data-pet-topic="estudios" type="button" data-i18n="pet.qStudy">Estudios</button>
+          <button class="pet-q" data-pet-topic="contacto" type="button" data-i18n="pet.qContact">Contacto</button>
         </div>
         <form id="petChatForm" class="pet-chat-form">
-          <input id="petChatInput" type="text" autocomplete="off" placeholder="Pregúntale a BYTE..." />
+          <input id="petChatInput" type="text" autocomplete="off" placeholder="Pregúntale a Mini-Fede..." />
           <button type="submit">▶</button>
         </form>
       </div>
 
-      <button id="petSpriteBtn" class="pet-sprite-btn" type="button" aria-label="Interact with BYTE virtual pet" title="Click me! / ¡Haz clic en mí!">
-        <!-- Crisp 8-Bit Pixel Art Robot SVG -->
-        <svg class="pet-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <!-- Antenna -->
-          <rect x="7" y="0" width="2" height="2" fill="#fbbf24"/>
-          <rect x="7" y="2" width="2" height="1" fill="#38bdf8"/>
-          <!-- Head -->
-          <rect x="3" y="3" width="10" height="6" fill="#00ff9d"/>
-          <rect x="4" y="4" width="8" height="4" fill="#070b10"/>
-          <!-- Eyes -->
-          <rect class="pet-eye" x="5" y="5" width="2" height="2" fill="#38bdf8"/>
-          <rect class="pet-eye" x="9" y="5" width="2" height="2" fill="#38bdf8"/>
-          <!-- Body -->
-          <rect x="4" y="9" width="8" height="4" fill="#38bdf8"/>
-          <rect x="6" y="10" width="4" height="2" fill="#070b10"/>
-          <rect x="7" y="10" width="2" height="2" fill="#fbbf24"/>
-          <!-- Arms -->
-          <rect x="2" y="10" width="2" height="2" fill="#00ff9d"/>
-          <rect x="12" y="10" width="2" height="2" fill="#00ff9d"/>
-          <!-- Legs -->
-          <rect class="pet-leg-l" x="5" y="13" width="2" height="3" fill="#00ff9d"/>
-          <rect class="pet-leg-r" x="9" y="13" width="2" height="3" fill="#00ff9d"/>
-        </svg>
+      <button id="petSpriteBtn" class="pet-sprite-btn" type="button" aria-label="Interact with Mini-Federico virtual pet" title="Click me! / ¡Haz clic en mí!">
+        <div id="petSprite" class="pet-sprite" aria-hidden="true"></div>
       </button>
     </div>
   </div>
 
-  <!-- Wake BYTE button when sleeping -->
-  <button id="petWakeBtn" class="pet-wake-btn hidden-pet-menu" type="button">🤖 WAKE BYTE</button>
-
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
