@@ -622,6 +622,141 @@ body.crt-on .crt-overlay {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.15rem;
+  align-items: start;
+}
+
+/* Collapsible Project Details + Mini Live Preview */
+.proj-toggle-head {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 0.85rem;
+}
+
+.proj-toggle-head h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.proj-toggle-ind {
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  color: var(--green);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.proj-card.open {
+  border-color: var(--green);
+  box-shadow: 6px 6px 0 rgba(0, 255, 157, 0.28);
+}
+
+.proj-details {
+  display: none;
+  padding-top: 0.85rem;
+  margin-bottom: 0.95rem;
+  border-top: 2px dashed var(--border);
+}
+
+.proj-card.open .proj-details {
+  display: block;
+}
+
+.mini-preview-wrap {
+  margin-bottom: 0.85rem;
+  border: 2px solid var(--border);
+  background: #05080d;
+  overflow: hidden;
+}
+
+.mini-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0.55rem;
+  background: #0d1626;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.65rem;
+  color: var(--green);
+}
+
+.mini-expand-btn {
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.1rem 0.35rem;
+  cursor: pointer;
+}
+
+.mini-iframe-stage {
+  position: relative;
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  background: #05080d;
+}
+
+.mini-iframe {
+  width: 200%;
+  height: 330px;
+  border: 0;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+
+/* Full Interactive 8-Bit Live Preview Modal */
+.preview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(4, 7, 12, 0.86);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.preview-modal.hidden-modal {
+  display: none;
+}
+
+.preview-window {
+  width: min(1080px, 96vw);
+  height: min(720px, 88vh);
+  display: flex;
+  flex-direction: column;
+  border-color: var(--green);
+  box-shadow: 8px 8px 0 rgba(0, 255, 157, 0.25);
+}
+
+.preview-win-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.preview-frame-wrap {
+  flex: 1;
+  background: #05080d;
+}
+
+#previewFrame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 /* Grids & 8-Bit Cards */

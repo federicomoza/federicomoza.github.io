@@ -30,6 +30,7 @@ const translations = {
 
     "stack.title": "TECH STACK & STATS",
     "projects.title": "PROYECTOS & DEMOS EN VIVO",
+    "projects.previewBtn": "👁 PREVIEW",
     "projects.tryLive": "▶ RUN DEMO",
     "projects.viewRepo": "VIEW REPO →",
 
@@ -112,6 +113,7 @@ const translations = {
 
     "stack.title": "TECH STACK & STATS",
     "projects.title": "PROJECTS & LIVE DEMOS",
+    "projects.previewBtn": "👁 PREVIEW",
     "projects.tryLive": "▶ RUN DEMO",
     "projects.viewRepo": "VIEW REPO →",
 
@@ -446,6 +448,73 @@ filterBtns.forEach((btn) => {
 
 window.addEventListener("resize", renderCarousel);
 renderCarousel();
+
+// -----------------------------------------------------
+// Collapsible Project Details + Lazy Mini Live Preview
+// -----------------------------------------------------
+document.querySelectorAll(".proj-toggle-head").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    const card = btn.closest(".proj-card");
+    const isOpen = card.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(isOpen));
+    const ind = btn.querySelector(".proj-toggle-ind");
+    if (ind) ind.textContent = isOpen ? "[-]" : "[+]";
+
+    // Lazy-load embedded live preview iframe on first expand
+    if (isOpen) {
+      const iframe = card.querySelector(".mini-iframe");
+      if (iframe && !iframe.getAttribute("src") && iframe.dataset.src) {
+        iframe.setAttribute("src", iframe.dataset.src);
+      }
+    }
+
+    playBeep(isOpen ? 640 : 420);
+    spawnPixelBurst(e.clientX, e.clientY);
+  });
+});
+
+// -----------------------------------------------------
+// Full Interactive 8-Bit Live Preview Modal
+// -----------------------------------------------------
+const previewModal = document.getElementById("previewModal");
+const previewFrame = document.getElementById("previewFrame");
+const previewModalTitle = document.getElementById("previewModalTitle");
+const previewOpenNew = document.getElementById("previewOpenNew");
+const previewCloseBtn = document.getElementById("previewCloseBtn");
+
+function openPreviewModal(url, title) {
+  previewModalTitle.textContent = `LIVE_PREVIEW.EXE — ${title}`;
+  previewOpenNew.setAttribute("href", url);
+  previewFrame.setAttribute("src", url);
+  previewModal.classList.remove("hidden-modal");
+  document.body.style.overflow = "hidden";
+  playBeep(700, 0.07);
+}
+
+function closePreviewModal() {
+  previewModal.classList.add("hidden-modal");
+  previewFrame.setAttribute("src", "about:blank");
+  document.body.style.overflow = "";
+  playBeep(380, 0.05);
+}
+
+document.querySelectorAll("[data-open-preview]").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    spawnPixelBurst(e.clientX, e.clientY);
+    openPreviewModal(btn.dataset.openPreview, btn.dataset.previewTitle || "Live Demo");
+  });
+});
+
+previewCloseBtn.addEventListener("click", closePreviewModal);
+previewModal.addEventListener("click", (e) => {
+  if (e.target === previewModal) closePreviewModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !previewModal.classList.contains("hidden-modal")) {
+    closePreviewModal();
+  }
+});
 
 // Copy Email Button
 document.getElementById("copyEmailBtn").addEventListener("click", (e) => {
