@@ -1,528 +1,446 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Federico Moza — Junior Dev · Cloud · AI · Data Engineer</title>
-  <meta name="description" content="Portafolio bilingüe de Federico Moza: Junior Developer, Cloud Engineer, AI Engineer y Data Engineer." />
+  <title>federicomoza@portfolio:~$ — Cloud · AI · Data · Junior Dev</title>
+  <meta name="description" content="Portafolio interactivo estilo Terminal 8-bit de Federico Moza (Federico Molano): Junior Developer, Cloud Engineer, AI Engineer y Data Engineer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Subtle ambient background glow -->
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+<body class="crt-on">
+  <!-- Subtle CRT Scanlines Overlay -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <!-- 8-Bit Starfield / Pixel Grid Canvas -->
+  <canvas id="pixelBg" aria-hidden="true"></canvas>
 
-  <!-- Navigation -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Federico Moza Home">
-        <span class="brand-mark">FM</span>
-        <span class="brand-text">federicomoza</span>
+  <!-- Terminal Window Header / Navbar -->
+  <header class="term-nav">
+    <div class="container term-nav-inner">
+      <a href="#top" class="term-brand">
+        <span class="px-dots" aria-hidden="true">
+          <i class="px-dot d-red"></i>
+          <i class="px-dot d-amber"></i>
+          <i class="px-dot d-green"></i>
+        </span>
+        <span class="prompt-user">federicomoza</span><span class="prompt-at">@</span><span class="prompt-host">colombia</span><span class="prompt-path">:~$</span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="#about" data-i18n="nav.about">Sobre mí</a>
-        <a href="#stack" data-i18n="nav.stack">Stack</a>
-        <a href="#projects" data-i18n="nav.projects">Proyectos</a>
-        <a href="#journey" data-i18n="nav.journey">Trayectoria</a>
-        <a href="#contact" data-i18n="nav.contact">Contacto</a>
+        <a href="#about" data-i18n="nav.about">./about</a>
+        <a href="#skills" data-i18n="nav.skills">./skills</a>
+        <a href="#projects" data-i18n="nav.projects">./projects</a>
+        <a href="#journey" data-i18n="nav.journey">./career.log</a>
+        <a href="#contact" data-i18n="nav.contact">./contact</a>
       </nav>
 
       <div class="nav-controls">
-        <button id="langToggle" class="pill-btn" type="button" aria-label="Switch language">
-          <span class="lang-active" id="langEs">ES</span>
-          <span class="lang-sep">/</span>
-          <span id="langEn">EN</span>
-        </button>
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Cambiar tema / Toggle theme">
-          <svg id="themeIconSun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg id="themeIconMoon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-        <button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="Toggle menu">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-        </button>
+        <button id="sfxToggle" class="px-btn" type="button" title="8-bit Sound Effects">SFX: OFF</button>
+        <button id="crtToggle" class="px-btn active" type="button" title="Toggle CRT Scanlines">CRT: ON</button>
+        <button id="langToggle" class="px-btn" type="button">ES/EN</button>
+        <button id="menuToggle" class="px-btn mobile-only" type="button" aria-label="Menu">≡</button>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero container">
-      <div class="hero-content reveal">
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span data-i18n="hero.status">Disponible para oportunidades Junior &amp; proyectos</span>
-        </div>
-
-        <h1 class="hero-title">
-          <span data-i18n="hero.greeting">Hola, soy</span>
-          <span class="gradient-text">Federico Moza</span>
-        </h1>
-
-        <div class="role-tags" aria-label="Roles">
-          <span class="role-tag">Junior Developer</span>
-          <span class="role-tag">Cloud Engineer</span>
-          <span class="role-tag">AI Engineer</span>
-          <span class="role-tag">Data Engineer</span>
-        </div>
-
-        <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Diseño y construyo soluciones modernas que combinan infraestructura en la nube, ingeniería de datos e inteligencia artificial aplicada. Código limpio, aprendizaje continuo y enfoque práctico.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Ver proyectos</a>
-          <a href="#contact" class="btn btn-secondary" data-i18n="hero.ctaContact">Contactarme</a>
-          <a href="https://github.com/federicomoza" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
-            GitHub
-          </a>
-        </div>
+  <main id="top" class="container main-wrap">
+    <!-- Hero Terminal Window -->
+    <section class="term-window hero-window">
+      <div class="win-bar">
+        <span class="win-title">BASH — ./init_portfolio.sh — 8-BIT EDITION</span>
+        <span class="win-status"><i class="blink-sq"></i> ONLINE · COLOMBIA</span>
       </div>
 
-      <!-- Code / Architecture Profile Card -->
-      <div class="hero-card reveal">
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <div class="terminal-dots">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-            </div>
-            <span class="terminal-title">profile.yaml</span>
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="pixel-badge-row">
+            <span class="pixel-tag tag-green" data-i18n="hero.status">PLAYER 1 · OPEN TO WORK</span>
+            <span class="pixel-tag tag-cyan">10 REPOS · 4 LIVE APPS</span>
           </div>
-          <pre class="terminal-body"><code><span class="c-key">engineer</span>:
-  <span class="c-key">name</span>: <span class="c-str">"Federico Moza"</span>
-  <span class="c-key">github</span>: <span class="c-str">"@federicomoza"</span>
-  <span class="c-key">level</span>: <span class="c-str">"Junior"</span>
-  <span class="c-key">focus</span>:
-    - <span class="c-val">Cloud Engineering</span>
-    - <span class="c-val">Data Engineering</span>
-    - <span class="c-val">AI Engineering</span>
-    - <span class="c-val">Software Development</span>
-  <span class="c-key">languages</span>: [<span class="c-str">"ES"</span>, <span class="c-str">"EN"</span>]
-  <span class="c-key">mindset</span>: <span class="c-str">"Build, measure, learn"</span></code></pre>
+
+          <p class="cmd-line"><span class="c-green">$</span> whoami</p>
+          <h1 class="pixel-title">FEDERICO MOZA<span class="cursor-block">_</span></h1>
+          <p class="role-line">
+            <span>&gt; Junior Developer</span> ·
+            <span>Cloud Engineer (AWS)</span> ·
+            <span>AI Engineer</span> ·
+            <span>Data &amp; Power BI</span>
+          </p>
+
+          <p class="hero-desc" data-i18n="hero.subtitle">
+            Construyo sistemas en la nube, pipelines de datos, dashboards expertos en Power BI y soluciones con IA aplicada. Código limpio, arquitectura real y demos ejecutables directo en el navegador.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn-8bit btn-green" data-i18n="hero.ctaProjects">▶ RUN ./PROJECTS</a>
+            <a href="#contact" class="btn-8bit btn-cyan" data-i18n="hero.ctaContact">✉ ./CONTACT.SH</a>
+            <a href="https://github.com/federicomoza" target="_blank" rel="noopener noreferrer" class="btn-8bit btn-ghost">GITHUB</a>
+          </div>
+        </div>
+
+        <!-- Real Interactive Terminal -->
+        <div class="hero-right">
+          <div class="cli-box">
+            <div class="cli-head">
+              <span>INTERACTIVE_SHELL.EXE</span>
+              <span class="c-muted" data-i18n="cli.hint">Escribe un comando o haz clic</span>
+            </div>
+            <div id="cliOutput" class="cli-output" aria-live="polite"></div>
+            <div class="cli-quick">
+              <button class="q-cmd" data-cmd="help" type="button">help</button>
+              <button class="q-cmd" data-cmd="whoami" type="button">whoami</button>
+              <button class="q-cmd" data-cmd="projects" type="button">projects</button>
+              <button class="q-cmd" data-cmd="education" type="button">education</button>
+              <button class="q-cmd" data-cmd="contact" type="button">contact</button>
+              <button class="q-cmd" data-cmd="clear" type="button">clear</button>
+            </div>
+            <form id="cliForm" class="cli-input-row">
+              <span class="c-green">guest@fm:~$</span>
+              <input id="cliInput" type="text" autocomplete="off" spellcheck="false" placeholder="help | whoami | projects | contact" />
+            </form>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Focus Areas / About -->
-    <section id="about" class="section container">
-      <div class="section-header reveal">
-        <span class="section-eyebrow" data-i18n="about.eyebrow">Especialidades</span>
-        <h2 class="section-title" data-i18n="about.title">Lo que construyo y en lo que me especializo</h2>
-        <p class="section-desc" data-i18n="about.desc">
-          Un perfil multidisciplinario orientado a conectar infraestructura en la nube, datos bien estructurados e inteligencia artificial en productos reales.
-        </p>
+    <!-- Focus Areas (./about) -->
+    <section id="about" class="section">
+      <div class="sec-head">
+        <p class="cmd-line"><span class="c-green">$</span> cat ./about/specialties.md</p>
+        <h2 class="sec-title" data-i18n="about.title">ESPECIALIDADES &amp; CLASES</h2>
       </div>
 
       <div class="grid-4">
-        <article class="card reveal">
-          <div class="card-icon icon-sky">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        <article class="px-card">
+          <div class="card-top-row">
+            <span class="px-icon ic-cyan">☁</span>
+            <span class="lvl-tag">AWS · IaC</span>
           </div>
-          <h3 data-i18n="about.cloudTitle">Cloud Engineering</h3>
-          <p data-i18n="about.cloudDesc">Despliegue de servicios en la nube, contenedores con Docker, automatización CI/CD y buenas prácticas de infraestructura como código.</p>
+          <h3>Cloud Engineering</h3>
+          <p data-i18n="about.cloudDesc">Infraestructura reproducible con Terraform, AWS Lambda + SQS + S3, contenedores Docker y pipelines CI/CD en GitHub Actions.</p>
         </article>
 
-        <article class="card reveal">
-          <div class="card-icon icon-indigo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <article class="px-card">
+          <div class="card-top-row">
+            <span class="px-icon ic-green">▤</span>
+            <span class="lvl-tag">SQL · PBI</span>
           </div>
-          <h3 data-i18n="about.dataTitle">Data Engineering</h3>
-          <p data-i18n="about.dataDesc">Pipelines ETL/ELT, modelado de datos en SQL, procesamiento con Python y preparación de información lista para analítica y ML.</p>
+          <h3>Data &amp; BI Engineering</h3>
+          <p data-i18n="about.dataDesc">Pipelines ETL, auditoría de Data Quality, modelado Star Schema Kimball y analítica avanzada en Power BI con DAX y Power Query M.</p>
         </article>
 
-        <article class="card reveal">
-          <div class="card-icon icon-emerald">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4Z"/><path d="M12 10v4"/></svg>
+        <article class="px-card">
+          <div class="card-top-row">
+            <span class="px-icon ic-amber">✦</span>
+            <span class="lvl-tag">RAG · LLM</span>
           </div>
-          <h3 data-i18n="about.aiTitle">AI Engineering</h3>
-          <p data-i18n="about.aiDesc">Integración de modelos de lenguaje (LLMs), arquitecturas RAG, automatización inteligente y prototipado de soluciones de Machine Learning.</p>
+          <h3>AI Engineering</h3>
+          <p data-i18n="about.aiDesc">Asistentes RAG con citas verificables, búsqueda semántica, integración de LLMs y servicios de analítica inteligente con Python.</p>
         </article>
 
-        <article class="card reveal">
-          <div class="card-icon icon-amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <article class="px-card">
+          <div class="card-top-row">
+            <span class="px-icon ic-violet">&lt;/&gt;</span>
+            <span class="lvl-tag">API · WEB</span>
           </div>
-          <h3 data-i18n="about.devTitle">Junior Development</h3>
-          <p data-i18n="about.devDesc">Desarrollo de APIs limpias, scripts de automatización y aplicaciones web con control de versiones, documentación clara y enfoque en calidad.</p>
+          <h3>Junior Development</h3>
+          <p data-i18n="about.devDesc">APIs REST seguras con FastAPI (Fintech/ledger), pruebas unitarias automatizadas, apps interactivas y código limpio bien documentado.</p>
         </article>
       </div>
     </section>
 
-    <!-- Tech Stack -->
-    <section id="stack" class="section container">
-      <div class="section-header reveal">
-        <span class="section-eyebrow" data-i18n="stack.eyebrow">Herramientas</span>
-        <h2 class="section-title" data-i18n="stack.title">Stack Tecnológico</h2>
-        <p class="section-desc" data-i18n="stack.desc">
-          Tecnologías base con las que trabajo y continúo profundizando en proyectos prácticos.
-        </p>
+    <!-- 8-Bit RPG Skill Bars (./skills) -->
+    <section id="skills" class="section">
+      <div class="sec-head">
+        <p class="cmd-line"><span class="c-green">$</span> ./stats --skills --mode=8bit</p>
+        <h2 class="sec-title" data-i18n="stack.title">TECH STACK &amp; STATS</h2>
       </div>
 
-      <div class="stack-grid">
-        <div class="stack-card reveal">
-          <h3 data-i18n="stack.cloud">Cloud &amp; DevOps</h3>
-          <div class="chip-list">
-            <span class="chip">AWS</span>
-            <span class="chip">Google Cloud</span>
-            <span class="chip">Docker</span>
-            <span class="chip">Terraform</span>
-            <span class="chip">Linux</span>
-            <span class="chip">GitHub Actions</span>
+      <div class="grid-2">
+        <div class="px-card">
+          <h3 class="c-cyan">☁ CLOUD &amp; DEVOPS</h3>
+          <div class="stat-list">
+            <div class="stat-row"><span>AWS (S3, Lambda, SQS, VPC, ECR)</span><div class="px-bar"><i style="width:85%"></i></div></div>
+            <div class="stat-row"><span>Docker &amp; Containers</span><div class="px-bar"><i style="width:82%"></i></div></div>
+            <div class="stat-row"><span>Terraform &amp; AWS SAM (IaC)</span><div class="px-bar"><i style="width:78%"></i></div></div>
+            <div class="stat-row"><span>GitHub Actions &amp; Linux</span><div class="px-bar"><i style="width:84%"></i></div></div>
           </div>
         </div>
 
-        <div class="stack-card reveal">
-          <h3 data-i18n="stack.data">Data Engineering</h3>
-          <div class="chip-list">
-            <span class="chip">Python</span>
-            <span class="chip">SQL</span>
-            <span class="chip">PostgreSQL</span>
-            <span class="chip">Pandas</span>
-            <span class="chip">Apache Spark</span>
-            <span class="chip">BigQuery</span>
-            <span class="chip">Airflow</span>
+        <div class="px-card">
+          <h3 class="c-green">▤ DATA ENGINEERING &amp; POWER BI</h3>
+          <div class="stat-list">
+            <div class="stat-row"><span>Python (ETL, Data Quality)</span><div class="px-bar bar-green"><i style="width:90%"></i></div></div>
+            <div class="stat-row"><span>SQL &amp; Kimball Star Schema</span><div class="px-bar bar-green"><i style="width:88%"></i></div></div>
+            <div class="stat-row"><span>Power BI (DAX, Power Query M)</span><div class="px-bar bar-green"><i style="width:86%"></i></div></div>
+            <div class="stat-row"><span>Pandas · Spark · BigQuery</span><div class="px-bar bar-green"><i style="width:75%"></i></div></div>
           </div>
         </div>
 
-        <div class="stack-card reveal">
-          <h3 data-i18n="stack.ai">AI &amp; Machine Learning</h3>
-          <div class="chip-list">
-            <span class="chip">PyTorch</span>
-            <span class="chip">Scikit-learn</span>
-            <span class="chip">LangChain</span>
-            <span class="chip">Hugging Face</span>
-            <span class="chip">RAG &amp; Vector DBs</span>
-            <span class="chip">LLM APIs</span>
+        <div class="px-card">
+          <h3 class="c-amber">✦ AI &amp; MACHINE LEARNING</h3>
+          <div class="stat-list">
+            <div class="stat-row"><span>RAG &amp; Semantic Retrieval</span><div class="px-bar bar-amber"><i style="width:84%"></i></div></div>
+            <div class="stat-row"><span>LLM APIs &amp; LangChain</span><div class="px-bar bar-amber"><i style="width:80%"></i></div></div>
+            <div class="stat-row"><span>Scikit-learn &amp; PyTorch</span><div class="px-bar bar-amber"><i style="width:74%"></i></div></div>
           </div>
         </div>
 
-        <div class="stack-card reveal">
-          <h3 data-i18n="stack.dev">Desarrollo / Software</h3>
-          <div class="chip-list">
-            <span class="chip">FastAPI</span>
-            <span class="chip">Git &amp; GitHub</span>
-            <span class="chip">REST APIs</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">HTML &amp; CSS</span>
-            <span class="chip">VS Code</span>
+        <div class="px-card">
+          <h3 class="c-violet">&lt;/&gt; BACKEND &amp; WEB</h3>
+          <div class="stat-list">
+            <div class="stat-row"><span>FastAPI &amp; REST APIs</span><div class="px-bar bar-violet"><i style="width:86%"></i></div></div>
+            <div class="stat-row"><span>JavaScript · HTML5 · CSS3</span><div class="px-bar bar-violet"><i style="width:84%"></i></div></div>
+            <div class="stat-row"><span>Git · Unit Testing · Clean Code</span><div class="px-bar bar-violet"><i style="width:88%"></i></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects (Editable Template) -->
-    <section id="projects" class="section container">
-      <div class="section-header reveal">
-        <span class="section-eyebrow" data-i18n="projects.eyebrow">Portafolio</span>
-        <h2 class="section-title" data-i18n="projects.title">Proyectos Destacados</h2>
-        <p class="section-desc" data-i18n="projects.desc">
-          Proyectos prácticos publicados en GitHub con código modular, contenedores Docker y validación continua en GitHub Actions.
-        </p>
+    <!-- Projects Directory (./projects) with Filter Tabs -->
+    <section id="projects" class="section">
+      <div class="sec-head-row">
+        <div>
+          <p class="cmd-line"><span class="c-green">$</span> ls -la ./projects --interactive</p>
+          <h2 class="sec-title" data-i18n="projects.title">PROYECTOS &amp; DEMOS EN VIVO</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" type="button">ALL (10)</button>
+          <button class="filter-btn" data-filter="live" type="button">● LIVE APPS (4)</button>
+          <button class="filter-btn" data-filter="cloud" type="button">CLOUD</button>
+          <button class="filter-btn" data-filter="data" type="button">DATA / BI</button>
+          <button class="filter-btn" data-filter="ai" type="button">AI / API</button>
+        </div>
       </div>
 
-      <div class="grid-3">
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="badge badge-indigo">Cloud · AI · 60fps</span>
-            <span class="badge badge-emerald" data-i18n="projects.liveDemoBadge">Ejecutable en vivo</span>
+      <div class="grid-3" id="projectsGrid">
+        <!-- 1. Real-Time Cloud Simulator -->
+        <article class="px-card proj-card" data-tags="live cloud ai">
+          <div class="proj-head">
+            <span class="live-pill">● LIVE 60FPS</span>
+            <span class="cat-pill">CLOUD · AI</span>
           </div>
           <h3 data-i18n="projects.p9Title">Real-Time Cloud &amp; AI Pipeline Simulator</h3>
-          <p data-i18n="projects.p9Desc">
-            Simulador animado en tiempo real de arquitectura AWS (API Gateway → SQS → Lambda → S3 → AI) con picos de tráfico 3x, Chaos Engineering, auto-escalado y logs JSON.
-          </p>
-          <div class="chip-list compact">
-            <span class="chip">HTML5 Canvas</span>
-            <span class="chip">AWS Event-Driven</span>
-            <span class="chip">Chaos Eng</span>
+          <p data-i18n="projects.p9Desc">Simulador animado en tiempo real de arquitectura AWS (API Gateway → SQS → Lambda → S3 → AI) con picos 3x, Chaos Engineering y logs JSON.</p>
+          <div class="tag-row">
+            <span>Canvas</span><span>AWS</span><span>Chaos Eng</span>
           </div>
-          <div class="project-links" style="display:flex; gap:1rem; flex-wrap:wrap;">
-            <a href="https://federicomoza.github.io/realtime-cloud-pipeline-simulator/" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              <span data-i18n="projects.tryLive">🚀 Probar en vivo</span> →
-            </a>
-            <a href="https://github.com/federicomoza/realtime-cloud-pipeline-simulator" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              GitHub →
-            </a>
+          <div class="proj-actions">
+            <a href="https://federicomoza.github.io/realtime-cloud-pipeline-simulator/" target="_blank" rel="noopener noreferrer" class="btn-sm btn-green" data-i18n="projects.tryLive">▶ RUN DEMO</a>
+            <a href="https://github.com/federicomoza/realtime-cloud-pipeline-simulator" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost">CODE</a>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="badge badge-sky">Power BI · DAX · M</span>
-            <span class="badge badge-emerald" data-i18n="projects.liveDemoBadge">Ejecutable en vivo</span>
+        <!-- 2. Power BI Enterprise Retail -->
+        <article class="px-card proj-card" data-tags="live data">
+          <div class="proj-head">
+            <span class="live-pill">● LIVE BI</span>
+            <span class="cat-pill">POWER BI · DAX</span>
           </div>
           <h3 data-i18n="projects.p10Title">Power BI Enterprise Retail Analytics</h3>
-          <p data-i18n="projects.p10Desc">
-            Proyecto experto de Power BI: Modelo Estrella Kimball, medidas DAX (YoY %, YTD, ABC Pareto), Power Query M, RLS y Dashboard Ejecutivo interactivo con inspector DAX.
-          </p>
-          <div class="chip-list compact">
-            <span class="chip">Power BI</span>
-            <span class="chip">DAX</span>
-            <span class="chip">Power Query M</span>
-            <span class="chip">Star Schema</span>
+          <p data-i18n="projects.p10Desc">Proyecto experto Power BI: Modelo Estrella Kimball, medidas DAX (YoY %, YTD, ABC Pareto), Power Query M, RLS y Dashboard Ejecutivo con inspector DAX.</p>
+          <div class="tag-row">
+            <span>Power BI</span><span>DAX</span><span>Power Query M</span>
           </div>
-          <div class="project-links" style="display:flex; gap:1rem; flex-wrap:wrap;">
-            <a href="https://federicomoza.github.io/powerbi-enterprise-retail-analytics/" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              <span data-i18n="projects.tryLive">🚀 Probar en vivo</span> →
-            </a>
-            <a href="https://github.com/federicomoza/powerbi-enterprise-retail-analytics" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              GitHub →
-            </a>
+          <div class="proj-actions">
+            <a href="https://federicomoza.github.io/powerbi-enterprise-retail-analytics/" target="_blank" rel="noopener noreferrer" class="btn-sm btn-green" data-i18n="projects.tryLive">▶ RUN DEMO</a>
+            <a href="https://github.com/federicomoza/powerbi-enterprise-retail-analytics" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost">CODE</a>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="badge badge-sky">Cloud · Live App</span>
-            <span class="badge badge-emerald" data-i18n="projects.liveDemoBadge">Ejecutable en vivo</span>
+        <!-- 3. AWS Cost Calculator -->
+        <article class="px-card proj-card" data-tags="live cloud">
+          <div class="proj-head">
+            <span class="live-pill">● LIVE APP</span>
+            <span class="cat-pill">AWS FINOPS</span>
           </div>
           <h3 data-i18n="projects.p7Title">AWS Cost &amp; FinOps Estimator</h3>
-          <p data-i18n="projects.p7Desc">
-            Simulador web interactivo para estimar costos mensuales y anuales en AWS (USD y COP), con presets de arquitectura, recomendaciones FinOps y exportación JSON/CSV.
-          </p>
-          <div class="chip-list compact">
-            <span class="chip">JavaScript</span>
-            <span class="chip">AWS FinOps</span>
-            <span class="chip">GitHub Pages</span>
+          <p data-i18n="projects.p7Desc">Simulador web interactivo para estimar costos mensuales y anuales en AWS (USD y COP), con presets, recomendaciones FinOps y exportación JSON/CSV.</p>
+          <div class="tag-row">
+            <span>AWS FinOps</span><span>JavaScript</span><span>USD/COP</span>
           </div>
-          <div class="project-links" style="display:flex; gap:1rem; flex-wrap:wrap;">
-            <a href="https://federicomoza.github.io/cloud-cost-calculator-aws/" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              <span data-i18n="projects.tryLive">🚀 Probar en vivo</span> →
-            </a>
-            <a href="https://github.com/federicomoza/cloud-cost-calculator-aws" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              GitHub →
-            </a>
+          <div class="proj-actions">
+            <a href="https://federicomoza.github.io/cloud-cost-calculator-aws/" target="_blank" rel="noopener noreferrer" class="btn-sm btn-green" data-i18n="projects.tryLive">▶ RUN DEMO</a>
+            <a href="https://github.com/federicomoza/cloud-cost-calculator-aws" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost">CODE</a>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="badge badge-emerald">Data · AI · Live App</span>
-            <span class="badge badge-emerald" data-i18n="projects.liveDemoBadge">Ejecutable en vivo</span>
+        <!-- 4. AI Data Explorer -->
+        <article class="px-card proj-card" data-tags="live data ai">
+          <div class="proj-head">
+            <span class="live-pill">● LIVE APP</span>
+            <span class="cat-pill">DATA · AI</span>
           </div>
           <h3 data-i18n="projects.p8Title">AI Data Explorer &amp; Quality Studio</h3>
-          <p data-i18n="projects.p8Desc">
-            Estudio interactivo en el navegador para subir o explorar datasets CSV, auditar Data Quality, visualizar gráficos agrupados y consultar insights en lenguaje natural.
-          </p>
-          <div class="chip-list compact">
-            <span class="chip">JavaScript</span>
-            <span class="chip">Data Quality</span>
-            <span class="chip">NL Insights</span>
+          <p data-i18n="projects.p8Desc">Estudio interactivo en el navegador para subir o explorar CSV, auditar Data Quality, graficar métricas y consultar insights en lenguaje natural.</p>
+          <div class="tag-row">
+            <span>Data Quality</span><span>NL Insights</span><span>CSV</span>
           </div>
-          <div class="project-links" style="display:flex; gap:1rem; flex-wrap:wrap;">
-            <a href="https://federicomoza.github.io/ai-data-explorer-studio/" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              <span data-i18n="projects.tryLive">🚀 Probar en vivo</span> →
-            </a>
-            <a href="https://github.com/federicomoza/ai-data-explorer-studio" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              GitHub →
-            </a>
+          <div class="proj-actions">
+            <a href="https://federicomoza.github.io/ai-data-explorer-studio/" target="_blank" rel="noopener noreferrer" class="btn-sm btn-green" data-i18n="projects.tryLive">▶ RUN DEMO</a>
+            <a href="https://github.com/federicomoza/ai-data-explorer-studio" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost">CODE</a>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="badge badge-sky">Data · Cloud</span>
-            <span class="badge badge-muted" data-i18n="projects.liveTag">Open Source</span>
-          </div>
-          <h3 data-i18n="projects.p1Title">Cloud ETL Data Pipeline</h3>
-          <p data-i18n="projects.p1Desc">
-            Pipeline ETL en Python que ingesta datos climáticos desde Open-Meteo API, los valida y carga en SQLite con exportación opcional a AWS S3 y consultas analíticas SQL.
-          </p>
-          <div class="chip-list compact">
-            <span class="chip">Python</span>
-            <span class="chip">SQL</span>
-            <span class="chip">AWS S3</span>
-            <span class="chip">Docker</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/federicomoza/cloud-etl-data-pipeline" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              <span data-i18n="projects.viewRepo">Ver en GitHub</span> →
-            </a>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="badge badge-emerald">AI · Backend</span>
-            <span class="badge badge-muted" data-i18n="projects.liveTag">Open Source</span>
-          </div>
-          <h3 data-i18n="projects.p2Title">AI Knowledge Assistant (RAG)</h3>
-          <p data-i18n="projects.p2Desc">
-            API REST de Retrieval-Augmented Generation con FastAPI, recuperación TF-IDF por similitud coseno, citas verificables y soporte opcional para LLMs.
-          </p>
-          <div class="chip-list compact">
-            <span class="chip">Python</span>
-            <span class="chip">FastAPI</span>
-            <span class="chip">RAG</span>
-            <span class="chip">Docker</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/federicomoza/ai-knowledge-assistant-rag" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              <span data-i18n="projects.viewRepo">Ver en GitHub</span> →
-            </a>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="badge badge-indigo">Cloud · AWS</span>
-            <span class="badge badge-muted" data-i18n="projects.liveTag">Open Source</span>
-          </div>
-          <h3 data-i18n="projects.p3Title">AWS IaC Cloud Starter</h3>
-          <p data-i18n="projects.p3Desc">
-            Infraestructura en AWS con Terraform (VPC, S3 Data Lake cifrado, ECR e IAM de mínimo privilegio), microservicio contenedorizado y validación CI en GitHub Actions.
-          </p>
-          <div class="chip-list compact">
-            <span class="chip">Terraform</span>
-            <span class="chip">AWS</span>
-            <span class="chip">Docker</span>
-            <span class="chip">GitHub Actions</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/federicomoza/aws-iac-cloud-starter" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              <span data-i18n="projects.viewRepo">Ver en GitHub</span> →
-            </a>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="badge badge-sky">Backend · Fintech</span>
-            <span class="badge badge-muted" data-i18n="projects.liveTag">Open Source</span>
+        <!-- 5. Fintech Transactions API -->
+        <article class="px-card proj-card" data-tags="ai">
+          <div class="proj-head">
+            <span class="ci-pill">✓ CI PASS</span>
+            <span class="cat-pill">BACKEND · FINTECH</span>
           </div>
           <h3 data-i18n="projects.p4Title">Fintech Transactions API</h3>
-          <p data-i18n="projects.p4Desc">
-            API REST Fintech con FastAPI y ledger SQL: protección de sobregiros, autenticación por API Key, alertas de anomalías financieras y resumen de flujo de caja.
-          </p>
-          <div class="chip-list compact">
-            <span class="chip">FastAPI</span>
-            <span class="chip">SQL</span>
-            <span class="chip">Auth</span>
-            <span class="chip">Docker</span>
+          <p data-i18n="projects.p4Desc">API REST Fintech con FastAPI y ledger SQL: protección de sobregiros, autenticación por API Key, alertas de anomalías financieras y flujo de caja.</p>
+          <div class="tag-row">
+            <span>FastAPI</span><span>SQL</span><span>Docker</span>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/federicomoza/fintech-transactions-api" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              <span data-i18n="projects.viewRepo">Ver en GitHub</span> →
-            </a>
+          <div class="proj-actions">
+            <a href="https://github.com/federicomoza/fintech-transactions-api" target="_blank" rel="noopener noreferrer" class="btn-sm btn-cyan" data-i18n="projects.viewRepo">VIEW REPO →</a>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="badge badge-emerald">Data · BI</span>
-            <span class="badge badge-muted" data-i18n="projects.liveTag">Open Source</span>
+        <!-- 6. AI Knowledge Assistant RAG -->
+        <article class="px-card proj-card" data-tags="ai">
+          <div class="proj-head">
+            <span class="ci-pill">✓ CI PASS</span>
+            <span class="cat-pill">AI · RAG</span>
           </div>
-          <h3 data-i18n="projects.p5Title">E-Commerce Data Quality &amp; BI</h3>
-          <p data-i18n="projects.p5Desc">
-            Motor de calidad de datos con cuarentena de registros sucios, modelo dimensional Star Schema en SQL y generación automática de KPIs ejecutivos en COP.
-          </p>
-          <div class="chip-list compact">
-            <span class="chip">Python</span>
-            <span class="chip">SQL</span>
-            <span class="chip">Star Schema</span>
-            <span class="chip">Data Quality</span>
+          <h3 data-i18n="projects.p2Title">AI Knowledge Assistant (RAG)</h3>
+          <p data-i18n="projects.p2Desc">API REST de Retrieval-Augmented Generation con FastAPI, recuperación TF-IDF por similitud coseno, citas verificables y soporte LLM.</p>
+          <div class="tag-row">
+            <span>Python</span><span>FastAPI</span><span>RAG</span>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/federicomoza/ecommerce-data-quality-bi" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              <span data-i18n="projects.viewRepo">Ver en GitHub</span> →
-            </a>
+          <div class="proj-actions">
+            <a href="https://github.com/federicomoza/ai-knowledge-assistant-rag" target="_blank" rel="noopener noreferrer" class="btn-sm btn-cyan" data-i18n="projects.viewRepo">VIEW REPO →</a>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="badge badge-indigo">AWS · Serverless</span>
-            <span class="badge badge-muted" data-i18n="projects.liveTag">Open Source</span>
+        <!-- 7. Cloud ETL Data Pipeline -->
+        <article class="px-card proj-card" data-tags="data cloud">
+          <div class="proj-head">
+            <span class="ci-pill">✓ CI PASS</span>
+            <span class="cat-pill">DATA · AWS</span>
+          </div>
+          <h3 data-i18n="projects.p1Title">Cloud ETL Data Pipeline</h3>
+          <p data-i18n="projects.p1Desc">Pipeline ETL en Python que ingesta datos climáticos desde Open-Meteo API, los valida en SQLite con exportación a AWS S3 y analítica SQL.</p>
+          <div class="tag-row">
+            <span>Python</span><span>SQL</span><span>AWS S3</span>
+          </div>
+          <div class="proj-actions">
+            <a href="https://github.com/federicomoza/cloud-etl-data-pipeline" target="_blank" rel="noopener noreferrer" class="btn-sm btn-cyan" data-i18n="projects.viewRepo">VIEW REPO →</a>
+          </div>
+        </article>
+
+        <!-- 8. AWS Serverless Order Processor -->
+        <article class="px-card proj-card" data-tags="cloud">
+          <div class="proj-head">
+            <span class="ci-pill">✓ CI PASS</span>
+            <span class="cat-pill">AWS SERVERLESS</span>
           </div>
           <h3 data-i18n="projects.p6Title">AWS Serverless Order Processor</h3>
-          <p data-i18n="projects.p6Desc">
-            Procesador de órdenes orientado a eventos con AWS Lambda, SQS + Dead-Letter Queue y plantilla SAM: idempotencia, fallos parciales por lote y logs JSON.
-          </p>
-          <div class="chip-list compact">
-            <span class="chip">AWS Lambda</span>
-            <span class="chip">SQS + DLQ</span>
-            <span class="chip">AWS SAM</span>
-            <span class="chip">Python</span>
+          <p data-i18n="projects.p6Desc">Procesador de órdenes orientado a eventos con AWS Lambda, SQS + DLQ y plantilla SAM: idempotencia, fallos parciales y logs JSON.</p>
+          <div class="tag-row">
+            <span>Lambda</span><span>SQS + DLQ</span><span>SAM</span>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/federicomoza/aws-serverless-order-processor" target="_blank" rel="noopener noreferrer" class="link-arrow">
-              <span data-i18n="projects.viewRepo">Ver en GitHub</span> →
-            </a>
+          <div class="proj-actions">
+            <a href="https://github.com/federicomoza/aws-serverless-order-processor" target="_blank" rel="noopener noreferrer" class="btn-sm btn-cyan" data-i18n="projects.viewRepo">VIEW REPO →</a>
+          </div>
+        </article>
+
+        <!-- 9. E-Commerce Data Quality BI -->
+        <article class="px-card proj-card" data-tags="data">
+          <div class="proj-head">
+            <span class="ci-pill">✓ CI PASS</span>
+            <span class="cat-pill">DATA · BI</span>
+          </div>
+          <h3 data-i18n="projects.p5Title">E-Commerce Data Quality &amp; BI</h3>
+          <p data-i18n="projects.p5Desc">Motor de calidad de datos con cuarentena de registros sucios, modelo dimensional Star Schema en SQL y KPIs ejecutivos en COP.</p>
+          <div class="tag-row">
+            <span>Python</span><span>Star Schema</span><span>DQ</span>
+          </div>
+          <div class="proj-actions">
+            <a href="https://github.com/federicomoza/ecommerce-data-quality-bi" target="_blank" rel="noopener noreferrer" class="btn-sm btn-cyan" data-i18n="projects.viewRepo">VIEW REPO →</a>
+          </div>
+        </article>
+
+        <!-- 10. AWS IaC Cloud Starter -->
+        <article class="px-card proj-card" data-tags="cloud">
+          <div class="proj-head">
+            <span class="ci-pill">✓ CI PASS</span>
+            <span class="cat-pill">TERRAFORM · AWS</span>
+          </div>
+          <h3 data-i18n="projects.p3Title">AWS IaC Cloud Starter</h3>
+          <p data-i18n="projects.p3Desc">Infraestructura en AWS con Terraform (VPC, S3 Data Lake cifrado, ECR e IAM mínimo privilegio), microservicio Docker y CI.</p>
+          <div class="tag-row">
+            <span>Terraform</span><span>AWS</span><span>Docker</span>
+          </div>
+          <div class="proj-actions">
+            <a href="https://github.com/federicomoza/aws-iac-cloud-starter" target="_blank" rel="noopener noreferrer" class="btn-sm btn-cyan" data-i18n="projects.viewRepo">VIEW REPO →</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Journey / Timeline -->
-    <section id="journey" class="section container">
-      <div class="section-header reveal">
-        <span class="section-eyebrow" data-i18n="journey.eyebrow">Experiencia &amp; Formación</span>
-        <h2 class="section-title" data-i18n="journey.title">Trayectoria, Investigación y Educación</h2>
+    <!-- Git-Log Style Career & Education (./career.log) -->
+    <section id="journey" class="section">
+      <div class="sec-head">
+        <p class="cmd-line"><span class="c-green">$</span> git log --graph --oneline career.log</p>
+        <h2 class="sec-title" data-i18n="journey.title">TRAYECTORIA, INVESTIGACIÓN Y EDUCACIÓN</h2>
       </div>
 
-      <div class="timeline">
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date" data-i18n="journey.t1Date">Actualidad · Proyectos Independientes</span>
-            <h3 data-i18n="journey.t1Title">Desarrollo Independiente en Cloud, Data, BI &amp; IA</h3>
-            <p data-i18n="journey.t1Desc">Diseño, desarrollo y despliegue de proyectos prácticos end-to-end: pipelines ETL, dashboards ejecutivos en Power BI (DAX/M), APIs REST con FastAPI, asistentes RAG, Terraform y arquitecturas Serverless en AWS.</p>
-          </div>
-        </div>
+      <div class="git-log">
+        <article class="log-entry">
+          <span class="commit-hash">HEAD -&gt; main</span>
+          <span class="log-date" data-i18n="journey.t1Date">Actualidad · Proyectos Independientes</span>
+          <h3 data-i18n="journey.t1Title">Desarrollo Independiente en Cloud, Data, BI &amp; IA</h3>
+          <p data-i18n="journey.t1Desc">Diseño, desarrollo y despliegue de proyectos prácticos end-to-end: pipelines ETL, dashboards ejecutivos en Power BI (DAX/M), APIs REST con FastAPI, asistentes RAG, Terraform y arquitecturas Serverless en AWS.</p>
+        </article>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date" data-i18n="journey.t2Date">Experiencia · Investigación Aplicada</span>
-            <h3 data-i18n="journey.t2Title">Semillero de Investigación — Universidad Sergio Arboleda</h3>
-            <p data-i18n="journey.t2Desc">Participación activa en semillero universitario de investigación, fortaleciendo habilidades en análisis de datos, experimentación aplicada, documentación técnica y trabajo colaborativo.</p>
-          </div>
-        </div>
+        <article class="log-entry">
+          <span class="commit-hash">a7f2c91</span>
+          <span class="log-date" data-i18n="journey.t2Date">Experiencia · Investigación Aplicada</span>
+          <h3 data-i18n="journey.t2Title">Semillero de Investigación — Universidad Sergio Arboleda</h3>
+          <p data-i18n="journey.t2Desc">Participación activa en semillero universitario de investigación, fortaleciendo habilidades en análisis de datos, experimentación aplicada, documentación técnica y trabajo colaborativo.</p>
+        </article>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date" data-i18n="journey.t3Date">Formación Académica · Colombia</span>
-            <h3 data-i18n="journey.t3Title">Universidad Sergio Arboleda</h3>
-            <p data-i18n="journey.t3Desc">Formación universitaria complementada con especialización práctica en Cloud Engineering (AWS), Data Engineering, Business Intelligence (Power BI) e Inteligencia Artificial Aplicada.</p>
-          </div>
-        </div>
+        <article class="log-entry">
+          <span class="commit-hash">3e9b104</span>
+          <span class="log-date" data-i18n="journey.t3Date">Formación Académica · Colombia</span>
+          <h3 data-i18n="journey.t3Title">Universidad Sergio Arboleda</h3>
+          <p data-i18n="journey.t3Desc">Formación universitaria complementada con especialización práctica en Cloud Engineering (AWS), Data Engineering, Business Intelligence (Power BI) e Inteligencia Artificial Aplicada.</p>
+        </article>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section container">
-      <div class="contact-card reveal">
-        <span class="section-eyebrow" data-i18n="contact.eyebrow">Conectemos</span>
-        <h2 class="section-title" data-i18n="contact.title">¿Tienes un proyecto o una oportunidad Junior?</h2>
-        <p class="section-desc" data-i18n="contact.desc">
-          Estoy abierto a oportunidades en desarrollo junior, ingeniería cloud, datos e inteligencia artificial. ¡Hablemos!
-        </p>
-
-        <div class="contact-actions">
-          <a href="https://www.linkedin.com/in/federico-molano/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            LinkedIn (Federico Molano)
-          </a>
-          <a href="https://github.com/federicomoza" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            GitHub (@federicomoza)
-          </a>
-          <a href="mailto:fedemolano@gmail.com" class="btn btn-ghost">
-            fedemolano@gmail.com
-          </a>
+    <!-- Contact Terminal (./contact) -->
+    <section id="contact" class="section">
+      <div class="term-window contact-window">
+        <div class="win-bar">
+          <span class="win-title">SSH — ./connect.sh — OPEN TO OPPORTUNITIES</span>
+          <span class="win-status">PORT 443 · ENCRYPTED</span>
+        </div>
+        <div class="contact-body">
+          <p class="cmd-line"><span class="c-green">$</span> ping federico-molano --opportunities</p>
+          <h2 class="sec-title" data-i18n="contact.title">¿CONSTRUIMOS ALGO JUNTOS?</h2>
+          <p class="hero-desc" data-i18n="contact.desc">
+            Disponible para oportunidades Junior en Desarrollo, Cloud (AWS), Data Engineering, Power BI e IA (Colombia o remoto). ¡Conectemos!
+          </p>
+          <div class="hero-cta center-cta">
+            <a href="https://www.linkedin.com/in/federico-molano/" target="_blank" rel="noopener noreferrer" class="btn-8bit btn-green">LINKEDIN (FEDERICO MOLANO)</a>
+            <a href="https://github.com/federicomoza" target="_blank" rel="noopener noreferrer" class="btn-8bit btn-cyan">GITHUB (@FEDERICOMOZA)</a>
+            <a href="mailto:fedemolano@gmail.com" class="btn-8bit btn-amber">✉ fedemolano@gmail.com</a>
+            <button id="copyEmailBtn" class="btn-8bit btn-ghost" type="button" data-i18n="contact.copy">📋 COPIAR EMAIL</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="term-footer">
     <div class="container footer-inner">
-      <p>© <span id="year"></span> Federico Moza · <span data-i18n="footer.rights">Hecho con código limpio y alojado en GitHub Pages.</span></p>
-      <a href="#top" class="back-top" data-i18n="footer.top">Volver arriba ↑</a>
+      <span>© <span id="year"></span> FEDERICO MOZA / MOLANO · <span data-i18n="footer.rights">TERMINAL 8-BIT EDITION · GITHUB PAGES</span></span>
+      <a href="#top" class="c-green" data-i18n="footer.top">[↑ TOP]</a>
     </div>
   </footer>
 
