@@ -74,10 +74,10 @@ const translations = {
     "journey.t2Title": "Semillero de Investigación — Universidad Sergio Arboleda",
     "journey.t2Desc":
       "Participación activa en semillero universitario de investigación, fortaleciendo habilidades en análisis de datos, experimentación aplicada, documentación técnica y trabajo colaborativo.",
-    "journey.t3Date": "Formación Académica · Colombia",
-    "journey.t3Title": "Universidad Sergio Arboleda",
+    "journey.t3Date": "Egresado · Colombia",
+    "journey.t3Title": "Egresado — Universidad Sergio Arboleda",
     "journey.t3Desc":
-      "Formación universitaria complementada con especialización práctica en Cloud Engineering (AWS), Data Engineering, Business Intelligence (Power BI) e Inteligencia Artificial Aplicada.",
+      "Egresado de la Universidad Sergio Arboleda, complementando mi formación profesional con especialización práctica en Cloud Engineering (AWS), Data Engineering, Business Intelligence (Power BI) e Inteligencia Artificial Aplicada.",
 
     "contact.title": "¿CONSTRUIMOS ALGO JUNTOS?",
     "contact.desc":
@@ -165,10 +165,10 @@ const translations = {
     "journey.t2Title": "Research Group (Semillero de Investigación) — Universidad Sergio Arboleda",
     "journey.t2Desc":
       "Active academic research group member developing applied data analysis, technical documentation, prototyping & teamwork skills.",
-    "journey.t3Date": "Higher Education · Colombia",
-    "journey.t3Title": "Universidad Sergio Arboleda",
+    "journey.t3Date": "Graduate · Colombia",
+    "journey.t3Title": "Graduate — Universidad Sergio Arboleda",
     "journey.t3Desc":
-      "University education complemented by hands-on specialization in Cloud Engineering (AWS), Data Engineering, Power BI & Applied AI.",
+      "Universidad Sergio Arboleda graduate, complementing my university degree with hands-on specialization in Cloud Engineering (AWS), Data Engineering, Business Intelligence (Power BI), and Applied AI.",
 
     "contact.title": "LET'S BUILD SOMETHING?",
     "contact.desc":
@@ -318,8 +318,8 @@ function runCommand(raw) {
       "AWS (Lambda, SQS, S3, VPC, Terraform) · Python · SQL · Power BI (DAX/M) · FastAPI · RAG/LLMs · Docker · GitHub Actions",
     education:
       currentLang === "es"
-        ? "Universidad Sergio Arboleda (Colombia) · Semillero de Investigación · Proyectos Independientes Cloud/Data/AI."
-        : "Universidad Sergio Arboleda (Colombia) · Academic Research Group · Independent Cloud/Data/AI Projects.",
+        ? "Egresado de la Universidad Sergio Arboleda (Colombia) · Semillero de Investigación · Proyectos Independientes Cloud/Data/AI."
+        : "Graduate of Universidad Sergio Arboleda (Colombia) · Academic Research Group · Independent Cloud/Data/AI Projects.",
     contact:
       "LinkedIn: linkedin.com/in/federico-molano\nEmail: fedemolano@gmail.com\nGitHub: github.com/federicomoza"
   };
@@ -738,12 +738,12 @@ function getPetResponse(rawText) {
         : "🚀 10 GitHub repos & 4 live browser apps you can run right here via 👁 PREVIEW!",
     };
   }
-  if (q.includes("uni") || q.includes("educa") || q.includes("estudio") || q.includes("sergio") || q.includes("semillero")) {
+  if (q.includes("uni") || q.includes("educa") || q.includes("estudio") || q.includes("sergio") || q.includes("semillero") || q.includes("egresado")) {
     return {
       anim: "wave",
       text: isEs
-        ? "🎓 Estudio en la Universidad Sergio Arboleda, participo en Semillero de Investigación y desarrollo proyectos independientes."
-        : "🎓 I study at Universidad Sergio Arboleda, participate in an Academic Research Group, and build independent Cloud/Data/AI projects.",
+        ? "🎓 Soy egresado de la Universidad Sergio Arboleda, participé en Semillero de Investigación y desarrollo proyectos independientes."
+        : "🎓 I'm a graduate of Universidad Sergio Arboleda, participated in an Academic Research Group, and build independent Cloud/Data/AI projects.",
     };
   }
   if (q.includes("contact") || q.includes("mail") || q.includes("correo") || q.includes("linkedin") || q.includes("contrat") || q.includes("hire")) {
