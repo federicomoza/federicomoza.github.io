@@ -82,16 +82,20 @@ const translations = {
       "Procesador de órdenes orientado a eventos con AWS Lambda, SQS + Dead-Letter Queue y plantilla SAM: idempotencia, fallos parciales por lote y logs JSON.",
     "projects.viewRepo": "Ver en GitHub",
 
-    "journey.eyebrow": "Formación & Enfoque",
-    "journey.title": "Trayectoria y Certificaciones",
-    "journey.t1Date": "Actualidad",
-    "journey.t1Title": "Especialización en Cloud, Data & AI Engineering",
+    "journey.eyebrow": "Experiencia & Formación",
+    "journey.title": "Trayectoria, Investigación y Educación",
+    "journey.t1Date": "Actualidad · Proyectos Independientes",
+    "journey.t1Title": "Desarrollo Independiente en Cloud, Data, BI & IA",
     "journey.t1Desc":
-      "Construyendo proyectos end-to-end que integran pipelines de datos, servicios cloud containerizados y soluciones con IA generativa.",
-    "journey.t2Date": "En progreso",
-    "journey.t2Title": "Certificaciones Cloud & Data (Plantilla editable)",
+      "Diseño, desarrollo y despliegue de proyectos prácticos end-to-end: pipelines ETL, dashboards ejecutivos en Power BI (DAX/M), APIs REST con FastAPI, asistentes RAG, Terraform y arquitecturas Serverless en AWS.",
+    "journey.t2Date": "Experiencia · Investigación Aplicada",
+    "journey.t2Title": "Semillero de Investigación — Universidad Sergio Arboleda",
     "journey.t2Desc":
-      "Espacio reservado para agregar tus certificaciones oficiales (AWS, Google Cloud, Azure, Databricks o cursos destacados) y tu formación académica.",
+      "Participación activa en semillero universitario de investigación, fortaleciendo habilidades en análisis de datos, experimentación aplicada, documentación técnica y trabajo colaborativo.",
+    "journey.t3Date": "Formación Académica · Colombia",
+    "journey.t3Title": "Universidad Sergio Arboleda",
+    "journey.t3Desc":
+      "Formación universitaria complementada con especialización práctica en Cloud Engineering (AWS), Data Engineering, Business Intelligence (Power BI) e Inteligencia Artificial Aplicada.",
 
     "contact.eyebrow": "Conectemos",
     "contact.title": "¿Tienes un proyecto o una oportunidad Junior?",
@@ -181,16 +185,20 @@ const translations = {
       "Event-driven AWS Lambda + SQS + DLQ order processor with AWS SAM IaC, idempotency checks, partial batch failure handling, and structured JSON logs.",
     "projects.viewRepo": "View on GitHub",
 
-    "journey.eyebrow": "Background & Focus",
-    "journey.title": "Journey & Certifications",
-    "journey.t1Date": "Present",
-    "journey.t1Title": "Focus on Cloud, Data & AI Engineering",
+    "journey.eyebrow": "Experience & Education",
+    "journey.title": "Journey, Research & Education",
+    "journey.t1Date": "Present · Independent Projects",
+    "journey.t1Title": "Independent Cloud, Data, BI & AI Engineering Projects",
     "journey.t1Desc":
-      "Building end-to-end projects combining data pipelines, containerized cloud services, and generative AI applications.",
-    "journey.t2Date": "In progress",
-    "journey.t2Title": "Cloud & Data Certifications (Editable template)",
+      "Designing, building, and deploying end-to-end hands-on solutions: ETL pipelines, Power BI executive dashboards (DAX/M), FastAPI REST services, RAG assistants, Terraform IaC, and AWS Serverless architectures.",
+    "journey.t2Date": "Experience · Applied Research",
+    "journey.t2Title": "Research Group (Semillero de Investigación) — Universidad Sergio Arboleda",
     "journey.t2Desc":
-      "Reserved space to showcase your official certifications (AWS, Google Cloud, Azure, Databricks, or key courses) and academic background.",
+      "Active member of an academic research group, developing applied data analysis, technical documentation, prototyping, and collaborative research skills.",
+    "journey.t3Date": "Higher Education · Colombia",
+    "journey.t3Title": "Universidad Sergio Arboleda",
+    "journey.t3Desc":
+      "University education complemented by hands-on specialization in Cloud Engineering (AWS), Data Engineering, Business Intelligence (Power BI), and Applied AI.",
 
     "contact.eyebrow": "Let's Connect",
     "contact.title": "Have a project or a Junior role in mind?",
