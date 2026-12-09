@@ -29,6 +29,7 @@ const translations = {
       "APIs REST seguras con FastAPI (Fintech/ledger), pruebas unitarias automatizadas, apps interactivas y código limpio bien documentado.",
 
     "stack.title": "TECH STACK & STATS",
+    "stack.hint": "> Despliega cada categoría y haz clic en cualquier icono para ver qué es",
     "projects.title": "PROYECTOS & DEMOS EN VIVO",
     "projects.previewBtn": "👁 PREVIEW",
     "projects.tryLive": "▶ RUN DEMO",
@@ -120,6 +121,7 @@ const translations = {
       "Secure FastAPI REST services (Fintech/ledger), automated unit tests, interactive web apps, and clean documented code.",
 
     "stack.title": "TECH STACK & STATS",
+    "stack.hint": "> Expand each category and click any icon to see what it is",
     "projects.title": "PROJECTS & LIVE DEMOS",
     "projects.previewBtn": "👁 PREVIEW",
     "projects.tryLive": "▶ RUN DEMO",
@@ -244,6 +246,12 @@ function applyLanguage(lang) {
     if (dict[key]) el.textContent = dict[key];
   });
   document.getElementById("langToggle").textContent = lang === "es" ? "ES ✓ / EN" : "ES / EN ✓";
+  document.querySelectorAll(".tech-tile.active").forEach((tile) => {
+    const cat = tile.closest(".skill-cat");
+    if (cat && typeof renderTechBubble === "function") {
+      renderTechBubble(cat, tile.dataset.tech);
+    }
+  });
 }
 
 document.getElementById("langToggle").addEventListener("click", (e) => {
@@ -370,6 +378,183 @@ specCards.forEach((card) => {
       e.preventDefault();
       toggleSpecCard(card);
     }
+  });
+});
+
+// -----------------------------------------------------
+// Expandable Skill Categories + Tech Icon Info Bubbles
+// -----------------------------------------------------
+const TECH_INFO = {
+  aws: {
+    name: "Amazon Web Services (AWS)",
+    es: "Nube líder mundial. La uso para cómputo serverless (Lambda), colas (SQS), almacenamiento Data Lake (S3), redes (VPC) e IAM de mínimo privilegio.",
+    en: "Leading cloud platform. I use it for serverless compute (Lambda), queues (SQS), Data Lake storage (S3), networking (VPC), and least-privilege IAM."
+  },
+  docker: {
+    name: "Docker",
+    es: "Plataforma de contenedores que empaqueta aplicaciones y dependencias para que corran igual en desarrollo y en la nube.",
+    en: "Containerization platform that packages apps and dependencies so they run identically in development and production."
+  },
+  terraform: {
+    name: "Terraform (IaC)",
+    es: "Herramienta de Infraestructura como Código para crear, versionar y replicar recursos cloud en AWS de forma automatizada.",
+    en: "Infrastructure as Code tool to provision, version, and reproduce AWS cloud architectures reliably."
+  },
+  ghactions: {
+    name: "GitHub Actions",
+    es: "Motor de CI/CD integrado en GitHub para ejecutar pruebas unitarias, validaciones Terraform y despliegues automáticos en cada push.",
+    en: "CI/CD automation inside GitHub to run unit tests, Terraform checks, and deployments on every push."
+  },
+  linux: {
+    name: "Linux",
+    es: "Sistema operativo base de servidores, contenedores y entornos cloud; lo uso para scripting, automatización y despliegue.",
+    en: "Core OS powering cloud servers and containers; used for shell scripting, automation, and deployments."
+  },
+  gcp: {
+    name: "Google Cloud (GCP)",
+    es: "Plataforma cloud de Google con servicios orientados a analítica de datos (BigQuery), contenedores e inteligencia artificial.",
+    en: "Google's cloud platform featuring managed analytics (BigQuery), containers, and AI tooling."
+  },
+  python: {
+    name: "Python",
+    es: "Mi lenguaje principal para ingeniería de datos (ETL), APIs REST con FastAPI, automatización, pruebas unitarias e IA aplicada.",
+    en: "My primary language for Data Engineering (ETL), FastAPI REST services, automation, unit tests, and applied AI."
+  },
+  sql: {
+    name: "SQL & PostgreSQL",
+    es: "Lenguaje estándar para consultar, modelar (Star Schema Kimball) y transformar datos confiables en bases relacionales y warehouses.",
+    en: "Standard query language for modeling (Kimball Star Schema), querying, and transforming relational & warehouse data."
+  },
+  powerbi: {
+    name: "Power BI (DAX & M)",
+    es: "Plataforma de Business Intelligence. Creo modelos estrella, medidas DAX avanzadas (YoY, YTD, ABC Pareto) y ETL con Power Query M.",
+    en: "Business Intelligence suite where I build Star Schemas, advanced DAX (YoY, YTD, ABC Pareto), and Power Query M pipelines."
+  },
+  pandas: {
+    name: "Pandas",
+    es: "Librería de Python para limpieza, validación, agregación y análisis tabular rápido de datasets.",
+    en: "Python library for fast tabular data cleaning, validation, aggregation, and exploratory analysis."
+  },
+  spark: {
+    name: "Apache Spark",
+    es: "Motor de procesamiento distribuido para transformar grandes volúmenes de datos en batch o streaming.",
+    en: "Distributed processing engine built for large-scale batch and streaming data transformations."
+  },
+  bigquery: {
+    name: "BigQuery",
+    es: "Data warehouse serverless en la nube capaz de ejecutar analítica SQL sobre terabytes de datos en segundos.",
+    en: "Serverless cloud data warehouse designed to run analytical SQL queries across massive datasets in seconds."
+  },
+  pytorch: {
+    name: "PyTorch",
+    es: "Framework de Deep Learning para entrenar, ajustar y evaluar redes neuronales y modelos de IA.",
+    en: "Deep Learning framework used to build, train, and evaluate neural networks and AI models."
+  },
+  sklearn: {
+    name: "Scikit-learn",
+    es: "Librería clásica de Machine Learning en Python para clasificación, regresión, clustering y métricas de evaluación.",
+    en: "Classic Python Machine Learning library for classification, regression, clustering, and model evaluation."
+  },
+  langchain: {
+    name: "LangChain",
+    es: "Framework para orquestar LLMs, pipelines RAG, memoria conversacional y herramientas para agentes de IA.",
+    en: "Framework for orchestrating LLMs, RAG pipelines, conversational memory, and AI agent tools."
+  },
+  huggingface: {
+    name: "Hugging Face",
+    es: "Ecosistema abierto de modelos, embeddings y datasets preentrenados para NLP e IA generativa.",
+    en: "Open ecosystem of pretrained models, embeddings, and datasets for NLP and generative AI."
+  },
+  fastapi: {
+    name: "FastAPI",
+    es: "Framework moderno de Python de alto rendimiento para construir APIs REST tipadas con validación Pydantic y Swagger automático.",
+    en: "High-performance modern Python framework for typed REST APIs with Pydantic validation and automatic Swagger docs."
+  },
+  javascript: {
+    name: "JavaScript",
+    es: "Lenguaje de la web con el que construyo interfaces dinámicas, simuladores en Canvas, dashboards y a Mini-Federico.",
+    en: "Web programming language I use to build interactive UIs, Canvas simulators, live dashboards, and Mini-Federico."
+  },
+  html5: {
+    name: "HTML5 & CSS3",
+    es: "Estructura semántica y estilos responsivos (incluyendo animaciones retro 8-bit y diseño móvil sin frameworks pesados).",
+    en: "Semantic web structure and responsive styling (including 8-bit retro animations and mobile-first layouts)."
+  },
+  git: {
+    name: "Git & GitHub",
+    es: "Control de versiones distribuido para gestionar ramas, historial limpio, colaboración y despliegues en GitHub Pages.",
+    en: "Distributed version control for branching, clean commit history, collaboration, and GitHub Pages deployments."
+  }
+};
+
+let activeTechKey = null;
+
+function renderTechBubble(catEl, techKey) {
+  const info = TECH_INFO[techKey];
+  if (!info) return;
+  const bubble = catEl.querySelector(".tech-bubble");
+  if (!bubble) return;
+  bubble.querySelector(".tech-bubble-name").textContent = info.name;
+  bubble.querySelector(".tech-bubble-desc").textContent = currentLang === "es" ? info.es : info.en;
+  bubble.classList.remove("hidden-bubble");
+}
+
+document.querySelectorAll(".skill-cat-head").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    const cat = btn.closest(".skill-cat");
+    const isOpen = cat.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(isOpen));
+    const ind = btn.querySelector(".skill-cat-ind");
+    if (ind) ind.textContent = isOpen ? "[-]" : "[+]";
+    playBeep(isOpen ? 640 : 420);
+    spawnPixelBurst(e.clientX, e.clientY);
+  });
+});
+
+document.querySelectorAll(".tech-tile[data-tech]").forEach((tile) => {
+  tile.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const key = tile.dataset.tech;
+    const cat = tile.closest(".skill-cat");
+    const bubble = cat.querySelector(".tech-bubble");
+    const alreadyActive = tile.classList.contains("active") && !bubble.classList.contains("hidden-bubble");
+
+    cat.querySelectorAll(".tech-tile").forEach((t) => t.classList.remove("active"));
+
+    if (alreadyActive) {
+      bubble.classList.add("hidden-bubble");
+      activeTechKey = null;
+      playBeep(420);
+      return;
+    }
+
+    tile.classList.add("active");
+    activeTechKey = key;
+    renderTechBubble(cat, key);
+    playBeep(680);
+    spawnPixelBurst(e.clientX, e.clientY);
+
+    // Mini-Federico also reacts when you inspect a tech icon!
+    if (typeof petState !== "undefined" && petState !== "sleep") {
+      const info = TECH_INFO[key];
+      if (info && typeof petSay === "function") {
+        petSay(
+          currentLang === "es" ? `💡 ${info.name}: ${info.es}` : `💡 ${info.name}: ${info.en}`,
+          5200
+        );
+      }
+    }
+  });
+});
+
+document.querySelectorAll(".tech-bubble-close").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const cat = btn.closest(".skill-cat");
+    cat.querySelectorAll(".tech-tile").forEach((t) => t.classList.remove("active"));
+    cat.querySelector(".tech-bubble").classList.add("hidden-bubble");
+    activeTechKey = null;
+    playBeep(390);
   });
 });
 

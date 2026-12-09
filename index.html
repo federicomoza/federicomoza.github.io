@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body class="crt-on">
   <!-- Subtle CRT Scanlines Overlay -->
@@ -192,121 +192,170 @@
       </div>
     </section>
 
-    <!-- 8-Bit Tech Stack with Brand Icons (./skills) -->
+    <!-- 8-Bit Expandable Tech Stack with Interactive Icon Info Bubbles (./skills) -->
     <section id="skills" class="section">
       <div class="sec-head">
-        <p class="cmd-line"><span class="c-green">$</span> ./inventory --tech-icons --mode=8bit</p>
+        <p class="cmd-line"><span class="c-green">$</span> ./inventory --tech-icons --interactive</p>
         <h2 class="sec-title" data-i18n="stack.title">TECH STACK &amp; ICONOS</h2>
+        <p class="sec-hint" data-i18n="stack.hint">&gt; Despliega cada categoría y haz clic en cualquier icono para ver qué es</p>
       </div>
 
-      <div class="grid-2">
-        <div class="px-card">
-          <h3 class="c-cyan">☁ CLOUD &amp; DEVOPS</h3>
-          <div class="tech-grid">
-            <div class="tech-tile">
-              <span class="tech-ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              </span>
-              <span>AWS</span>
+      <div class="grid-2 skill-cats-grid">
+        <article class="px-card skill-cat">
+          <button class="skill-cat-head" type="button" aria-expanded="false">
+            <span class="skill-cat-title c-cyan">☁ CLOUD &amp; DEVOPS <small class="lvl-tag">(6)</small></span>
+            <span class="skill-cat-ind">[+]</span>
+          </button>
+          <div class="skill-cat-body">
+            <div class="tech-grid">
+              <button class="tech-tile" type="button" data-tech="aws">
+                <span class="tech-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                </span>
+                <span>AWS</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="docker">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/docker/38bdf8" alt="Docker" loading="lazy" /></span>
+                <span>Docker</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="terraform">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/terraform/c084fc" alt="Terraform" loading="lazy" /></span>
+                <span>Terraform</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="ghactions">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/githubactions/38bdf8" alt="GitHub Actions" loading="lazy" /></span>
+                <span>GH Actions</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="linux">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/linux/fbbf24" alt="Linux" loading="lazy" /></span>
+                <span>Linux</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="gcp">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/googlecloud/38bdf8" alt="Google Cloud" loading="lazy" /></span>
+                <span>GCP</span>
+              </button>
             </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/docker/38bdf8" alt="Docker" loading="lazy" /></span>
-              <span>Docker</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/terraform/c084fc" alt="Terraform" loading="lazy" /></span>
-              <span>Terraform</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/githubactions/38bdf8" alt="GitHub Actions" loading="lazy" /></span>
-              <span>GH Actions</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/linux/fbbf24" alt="Linux" loading="lazy" /></span>
-              <span>Linux</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/googlecloud/38bdf8" alt="Google Cloud" loading="lazy" /></span>
-              <span>GCP</span>
+            <div class="tech-bubble hidden-bubble" role="status" aria-live="polite">
+              <div class="tech-bubble-head">
+                <span class="tech-bubble-name"></span>
+                <button class="tech-bubble-close" type="button" aria-label="Close">✕</button>
+              </div>
+              <p class="tech-bubble-desc"></p>
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="px-card">
-          <h3 class="c-green">▤ DATA ENGINEERING &amp; POWER BI</h3>
-          <div class="tech-grid">
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/python/00ff9d" alt="Python" loading="lazy" /></span>
-              <span>Python</span>
+        <article class="px-card skill-cat">
+          <button class="skill-cat-head" type="button" aria-expanded="false">
+            <span class="skill-cat-title c-green">▤ DATA ENGINEERING &amp; POWER BI <small class="lvl-tag">(6)</small></span>
+            <span class="skill-cat-ind">[+]</span>
+          </button>
+          <div class="skill-cat-body">
+            <div class="tech-grid">
+              <button class="tech-tile" type="button" data-tech="python">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/python/00ff9d" alt="Python" loading="lazy" /></span>
+                <span>Python</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="sql">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/postgresql/38bdf8" alt="SQL PostgreSQL" loading="lazy" /></span>
+                <span>SQL</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="powerbi">
+                <span class="tech-ico">
+                  <svg viewBox="0 0 24 24" fill="#fbbf24"><rect x="3" y="13" width="4" height="8"/><rect x="10" y="8" width="4" height="13"/><rect x="17" y="3" width="4" height="18"/></svg>
+                </span>
+                <span>Power BI</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="pandas">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/pandas/c084fc" alt="Pandas" loading="lazy" /></span>
+                <span>Pandas</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="spark">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/apachespark/fbbf24" alt="Apache Spark" loading="lazy" /></span>
+                <span>Spark</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="bigquery">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/googlebigquery/38bdf8" alt="BigQuery" loading="lazy" /></span>
+                <span>BigQuery</span>
+              </button>
             </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/postgresql/38bdf8" alt="SQL PostgreSQL" loading="lazy" /></span>
-              <span>SQL</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico">
-                <svg viewBox="0 0 24 24" fill="#fbbf24"><rect x="3" y="13" width="4" height="8"/><rect x="10" y="8" width="4" height="13"/><rect x="17" y="3" width="4" height="18"/></svg>
-              </span>
-              <span>Power BI</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/pandas/c084fc" alt="Pandas" loading="lazy" /></span>
-              <span>Pandas</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/apachespark/fbbf24" alt="Apache Spark" loading="lazy" /></span>
-              <span>Spark</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/googlebigquery/38bdf8" alt="BigQuery" loading="lazy" /></span>
-              <span>BigQuery</span>
+            <div class="tech-bubble hidden-bubble" role="status" aria-live="polite">
+              <div class="tech-bubble-head">
+                <span class="tech-bubble-name"></span>
+                <button class="tech-bubble-close" type="button" aria-label="Close">✕</button>
+              </div>
+              <p class="tech-bubble-desc"></p>
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="px-card">
-          <h3 class="c-amber">✦ AI &amp; MACHINE LEARNING</h3>
-          <div class="tech-grid">
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/pytorch/ff5f56" alt="PyTorch" loading="lazy" /></span>
-              <span>PyTorch</span>
+        <article class="px-card skill-cat">
+          <button class="skill-cat-head" type="button" aria-expanded="false">
+            <span class="skill-cat-title c-amber">✦ AI &amp; MACHINE LEARNING <small class="lvl-tag">(4)</small></span>
+            <span class="skill-cat-ind">[+]</span>
+          </button>
+          <div class="skill-cat-body">
+            <div class="tech-grid">
+              <button class="tech-tile" type="button" data-tech="pytorch">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/pytorch/ff5f56" alt="PyTorch" loading="lazy" /></span>
+                <span>PyTorch</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="sklearn">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/scikitlearn/fbbf24" alt="Scikit-learn" loading="lazy" /></span>
+                <span>Scikit-learn</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="langchain">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/langchain/00ff9d" alt="LangChain" loading="lazy" /></span>
+                <span>LangChain</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="huggingface">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/huggingface/fbbf24" alt="Hugging Face" loading="lazy" /></span>
+                <span>Hugging Face</span>
+              </button>
             </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/scikitlearn/fbbf24" alt="Scikit-learn" loading="lazy" /></span>
-              <span>Scikit-learn</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/langchain/00ff9d" alt="LangChain" loading="lazy" /></span>
-              <span>LangChain</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/huggingface/fbbf24" alt="Hugging Face" loading="lazy" /></span>
-              <span>Hugging Face</span>
+            <div class="tech-bubble hidden-bubble" role="status" aria-live="polite">
+              <div class="tech-bubble-head">
+                <span class="tech-bubble-name"></span>
+                <button class="tech-bubble-close" type="button" aria-label="Close">✕</button>
+              </div>
+              <p class="tech-bubble-desc"></p>
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="px-card">
-          <h3 class="c-violet">&lt;/&gt; BACKEND &amp; WEB</h3>
-          <div class="tech-grid">
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/fastapi/00ff9d" alt="FastAPI" loading="lazy" /></span>
-              <span>FastAPI</span>
+        <article class="px-card skill-cat">
+          <button class="skill-cat-head" type="button" aria-expanded="false">
+            <span class="skill-cat-title c-violet">&lt;/&gt; BACKEND &amp; WEB <small class="lvl-tag">(4)</small></span>
+            <span class="skill-cat-ind">[+]</span>
+          </button>
+          <div class="skill-cat-body">
+            <div class="tech-grid">
+              <button class="tech-tile" type="button" data-tech="fastapi">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/fastapi/00ff9d" alt="FastAPI" loading="lazy" /></span>
+                <span>FastAPI</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="javascript">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/javascript/fbbf24" alt="JavaScript" loading="lazy" /></span>
+                <span>JavaScript</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="html5">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/html5/ff5f56" alt="HTML5" loading="lazy" /></span>
+                <span>HTML5</span>
+              </button>
+              <button class="tech-tile" type="button" data-tech="git">
+                <span class="tech-ico"><img src="https://cdn.simpleicons.org/git/ff5f56" alt="Git" loading="lazy" /></span>
+                <span>Git</span>
+              </button>
             </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/javascript/fbbf24" alt="JavaScript" loading="lazy" /></span>
-              <span>JavaScript</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/html5/ff5f56" alt="HTML5" loading="lazy" /></span>
-              <span>HTML5</span>
-            </div>
-            <div class="tech-tile">
-              <span class="tech-ico"><img src="https://cdn.simpleicons.org/git/ff5f56" alt="Git" loading="lazy" /></span>
-              <span>Git</span>
+            <div class="tech-bubble hidden-bubble" role="status" aria-live="polite">
+              <div class="tech-bubble-head">
+                <span class="tech-bubble-name"></span>
+                <button class="tech-bubble-close" type="button" aria-label="Close">✕</button>
+              </div>
+              <p class="tech-bubble-desc"></p>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -707,6 +756,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

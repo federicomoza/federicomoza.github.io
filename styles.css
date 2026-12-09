@@ -526,12 +526,63 @@ body.crt-on .crt-overlay {
   display: block;
 }
 
-/* 8-Bit Brand Tech Icon Grid */
+/* 8-Bit Expandable Skill Categories + Icon Speech Bubbles */
+.skill-cats-grid {
+  align-items: start;
+}
+
+.skill-cat.open {
+  border-color: var(--green);
+  box-shadow: 6px 6px 0 rgba(0, 255, 157, 0.28);
+}
+
+.skill-cat-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+}
+
+.skill-cat-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.skill-cat-title small {
+  font-weight: 500;
+  margin-left: 0.25rem;
+}
+
+.skill-cat-ind {
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.skill-cat-body {
+  display: none;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 2px dashed var(--border);
+}
+
+.skill-cat.open .skill-cat-body {
+  display: block;
+}
+
 .tech-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
-  margin-top: 1rem;
+  margin-top: 0.2rem;
 }
 
 .tech-tile {
@@ -545,16 +596,20 @@ body.crt-on .crt-overlay {
   border: 2px solid var(--border);
   box-shadow: 3px 3px 0 #020408;
   text-align: center;
+  font-family: inherit;
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--text);
+  cursor: pointer;
   transition: transform 0.12s steps(2), border-color 0.12s steps(2), box-shadow 0.12s steps(2);
 }
 
-.tech-tile:hover {
+.tech-tile:hover,
+.tech-tile.active {
   transform: translate(-2px, -2px);
   border-color: var(--green);
-  box-shadow: 5px 5px 0 rgba(0, 255, 157, 0.24);
+  background: rgba(0, 255, 157, 0.08);
+  box-shadow: 5px 5px 0 rgba(0, 255, 157, 0.28);
 }
 
 .tech-ico {
@@ -573,6 +628,68 @@ body.crt-on .crt-overlay {
   height: 20px;
   display: block;
   image-rendering: pixelated;
+}
+
+/* 8-Bit Speech Bubble explaining the clicked technology */
+.tech-bubble {
+  position: relative;
+  margin-top: 1rem;
+  padding: 0.85rem 0.95rem;
+  background: #060b13;
+  border: 2px solid var(--cyan);
+  box-shadow: 5px 5px 0 rgba(56, 189, 248, 0.24);
+  animation: bubblePop 0.14s steps(3);
+}
+
+.tech-bubble::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 22px;
+  width: 12px;
+  height: 12px;
+  background: #060b13;
+  border-left: 2px solid var(--cyan);
+  border-top: 2px solid var(--cyan);
+  transform: rotate(45deg);
+}
+
+.tech-bubble.hidden-bubble {
+  display: none;
+}
+
+@keyframes bubblePop {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tech-bubble-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.tech-bubble-name {
+  font-family: var(--font-pixel);
+  font-size: 0.58rem;
+  color: var(--amber);
+}
+
+.tech-bubble-close {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.7rem;
+  padding: 0.08rem 0.35rem;
+  cursor: pointer;
+}
+
+.tech-bubble-desc {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text);
 }
 
 /* 8-Bit Projects Carousel */
