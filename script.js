@@ -18,6 +18,7 @@ const translations = {
     "cli.hint": "Escribe un comando o haz clic",
 
     "about.title": "ESPECIALIDADES & CLASES",
+    "about.hint": "> Haz clic en cada especialidad para desplegar el detalle",
     "about.cloudDesc":
       "Infraestructura reproducible con Terraform, AWS Lambda + SQS + S3, contenedores Docker y pipelines CI/CD en GitHub Actions.",
     "about.dataDesc":
@@ -99,6 +100,7 @@ const translations = {
     "cli.hint": "Type a command or click",
 
     "about.title": "SPECIALTIES & CLASSES",
+    "about.hint": "> Click any specialty card to expand details",
     "about.cloudDesc":
       "Reproducible infrastructure with Terraform, AWS Lambda + SQS + S3, Docker containers, and automated GitHub Actions CI/CD.",
     "about.dataDesc":
@@ -330,10 +332,105 @@ appendCli("OK — 10 projects loaded · 4 live interactive apps ready.", "c-gree
 appendCli("Type 'help' or click any command button below.", "c-muted");
 
 // -----------------------------------------------------
-// Project Category Filters
+// Expandable Specialty Cards (Accordion)
+// -----------------------------------------------------
+const specCards = document.querySelectorAll(".spec-card");
+
+function toggleSpecCard(card, evt) {
+  const isOpen = card.classList.toggle("open");
+  card.setAttribute("aria-expanded", String(isOpen));
+  const toggleEl = card.querySelector(".spec-toggle");
+  if (toggleEl) toggleEl.textContent = isOpen ? "[-]" : "[+]";
+  playBeep(isOpen ? 640 : 420);
+  if (evt && evt.clientX) spawnPixelBurst(evt.clientX, evt.clientY);
+}
+
+specCards.forEach((card) => {
+  card.addEventListener("click", (e) => toggleSpecCard(card, e));
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleSpecCard(card);
+    }
+  });
+});
+
+// -----------------------------------------------------
+// Project Category Filters + 8-Bit Carousel
 // -----------------------------------------------------
 const filterBtns = document.querySelectorAll(".filter-btn");
-const projCards = document.querySelectorAll(".proj-card");
+const projCards = Array.from(document.querySelectorAll(".proj-card"));
+const carouselPrev = document.getElementById("carouselPrev");
+const carouselNext = document.getElementById("carouselNext");
+const carouselDots = document.getElementById("carouselDots");
+const carouselCounter = document.getElementById("carouselCounter");
+
+let activeFilter = "all";
+let currentPage = 0;
+
+function getPerPage() {
+  if (window.innerWidth <= 720) return 1;
+  if (window.innerWidth <= 980) return 2;
+  return 3;
+}
+
+function getFilteredCards() {
+  return projCards.filter((card) => {
+    if (activeFilter === "all") return true;
+    const tags = (card.dataset.tags || "").split(" ");
+    return tags.includes(activeFilter);
+  });
+}
+
+function renderCarousel() {
+  const filtered = getFilteredCards();
+  const perPage = getPerPage();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  if (currentPage >= totalPages) currentPage = totalPages - 1;
+  if (currentPage < 0) currentPage = 0;
+
+  const start = currentPage * perPage;
+  const end = start + perPage;
+  const visibleSet = new Set(filtered.slice(start, end));
+
+  projCards.forEach((card) => {
+    card.classList.toggle("hidden-card", !visibleSet.has(card));
+  });
+
+  const pad = (n) => String(n).padStart(2, "0");
+  carouselCounter.textContent = `[ ${pad(currentPage + 1)} / ${pad(totalPages)} ]`;
+
+  carouselDots.innerHTML = "";
+  for (let i = 0; i < totalPages; i++) {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = `c-dot${i === currentPage ? " active" : ""}`;
+    dot.setAttribute("aria-label", `Page ${i + 1}`);
+    dot.addEventListener("click", (e) => {
+      playBeep(540);
+      spawnPixelBurst(e.clientX, e.clientY);
+      currentPage = i;
+      renderCarousel();
+    });
+    carouselDots.appendChild(dot);
+  }
+}
+
+carouselPrev.addEventListener("click", (e) => {
+  const totalPages = Math.max(1, Math.ceil(getFilteredCards().length / getPerPage()));
+  currentPage = (currentPage - 1 + totalPages) % totalPages;
+  playBeep(480);
+  spawnPixelBurst(e.clientX, e.clientY);
+  renderCarousel();
+});
+
+carouselNext.addEventListener("click", (e) => {
+  const totalPages = Math.max(1, Math.ceil(getFilteredCards().length / getPerPage()));
+  currentPage = (currentPage + 1) % totalPages;
+  playBeep(600);
+  spawnPixelBurst(e.clientX, e.clientY);
+  renderCarousel();
+});
 
 filterBtns.forEach((btn) => {
   btn.addEventListener("click", (e) => {
@@ -341,13 +438,14 @@ filterBtns.forEach((btn) => {
     spawnPixelBurst(e.clientX, e.clientY);
     filterBtns.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    const filter = btn.dataset.filter;
-    projCards.forEach((card) => {
-      const tags = (card.dataset.tags || "").split(" ");
-      card.classList.toggle("hidden-card", filter !== "all" && !tags.includes(filter));
-    });
+    activeFilter = btn.dataset.filter;
+    currentPage = 0;
+    renderCarousel();
   });
 });
+
+window.addEventListener("resize", renderCarousel);
+renderCarousel();
 
 // Copy Email Button
 document.getElementById("copyEmailBtn").addEventListener("click", (e) => {

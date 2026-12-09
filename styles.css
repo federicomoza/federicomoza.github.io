@@ -469,6 +469,161 @@ body.crt-on .crt-overlay {
   line-height: 1.5;
 }
 
+.sec-hint {
+  font-size: 0.78rem;
+  color: var(--cyan);
+  margin-top: 0.35rem;
+}
+
+/* Expandable Specialty Cards (Accordion) */
+.spec-grid {
+  align-items: start;
+}
+
+.spec-card {
+  cursor: pointer;
+  user-select: none;
+}
+
+.spec-card.open {
+  border-color: var(--green);
+  box-shadow: 6px 6px 0 rgba(0, 255, 157, 0.28);
+}
+
+.spec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.spec-id {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.spec-id h3 {
+  font-size: 0.9rem;
+  margin-bottom: 0.15rem;
+}
+
+.spec-toggle {
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.spec-body {
+  display: none;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 2px dashed var(--border);
+}
+
+.spec-card.open .spec-body {
+  display: block;
+}
+
+/* 8-Bit Brand Tech Icon Grid */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.tech-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem 0.5rem;
+  background: #080e18;
+  border: 2px solid var(--border);
+  box-shadow: 3px 3px 0 #020408;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: transform 0.12s steps(2), border-color 0.12s steps(2), box-shadow 0.12s steps(2);
+}
+
+.tech-tile:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--green);
+  box-shadow: 5px 5px 0 rgba(0, 255, 157, 0.24);
+}
+
+.tech-ico {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: #0d1626;
+  border: 2px solid #1e2e45;
+  padding: 5px;
+}
+
+.tech-ico img,
+.tech-ico svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* 8-Bit Projects Carousel */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.c-dot {
+  width: 12px;
+  height: 12px;
+  background: #0d1522;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  padding: 0;
+}
+
+.c-dot.active {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 8px rgba(0, 255, 157, 0.5);
+}
+
+.carousel-counter {
+  font-family: var(--font-pixel);
+  font-size: 0.58rem;
+  color: var(--amber);
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  padding: 4px 6px 10px 2px;
+}
+
+.carousel-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
 /* Grids & 8-Bit Cards */
 .grid-4 {
   display: grid;
@@ -783,8 +938,9 @@ body.crt-on .crt-overlay {
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
-  .grid-3 {
-    grid-template-columns: repeat(2, 1fr);
+  .grid-3,
+  .carousel-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -808,7 +964,11 @@ body.crt-on .crt-overlay {
     display: flex;
   }
   .grid-4,
-  .grid-3 {
+  .grid-3,
+  .carousel-track {
     grid-template-columns: 1fr;
+  }
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

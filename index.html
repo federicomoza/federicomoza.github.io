@@ -105,105 +105,216 @@
       </div>
     </section>
 
-    <!-- Focus Areas (./about) -->
+    <!-- Focus Areas (./about) — Clickable 8-Bit Expandable Cards -->
     <section id="about" class="section">
       <div class="sec-head">
-        <p class="cmd-line"><span class="c-green">$</span> cat ./about/specialties.md</p>
+        <p class="cmd-line"><span class="c-green">$</span> cat ./about/specialties.md --expandable</p>
         <h2 class="sec-title" data-i18n="about.title">ESPECIALIDADES &amp; CLASES</h2>
+        <p class="sec-hint" data-i18n="about.hint">&gt; Haz clic en cada especialidad para desplegar el detalle</p>
       </div>
 
-      <div class="grid-4">
-        <article class="px-card">
-          <div class="card-top-row">
-            <span class="px-icon ic-cyan">☁</span>
-            <span class="lvl-tag">AWS · IaC</span>
+      <div class="grid-4 spec-grid">
+        <article class="px-card spec-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="spec-header">
+            <div class="spec-id">
+              <span class="px-icon ic-cyan">☁</span>
+              <div>
+                <h3>Cloud Engineering</h3>
+                <span class="lvl-tag">AWS · IaC</span>
+              </div>
+            </div>
+            <span class="spec-toggle" aria-hidden="true">[+]</span>
           </div>
-          <h3>Cloud Engineering</h3>
-          <p data-i18n="about.cloudDesc">Infraestructura reproducible con Terraform, AWS Lambda + SQS + S3, contenedores Docker y pipelines CI/CD en GitHub Actions.</p>
+          <div class="spec-body">
+            <p data-i18n="about.cloudDesc">Infraestructura reproducible con Terraform, AWS Lambda + SQS + S3, contenedores Docker y pipelines CI/CD en GitHub Actions.</p>
+            <div class="tag-row">
+              <span>AWS</span><span>Terraform</span><span>Docker</span><span>CI/CD</span>
+            </div>
+          </div>
         </article>
 
-        <article class="px-card">
-          <div class="card-top-row">
-            <span class="px-icon ic-green">▤</span>
-            <span class="lvl-tag">SQL · PBI</span>
+        <article class="px-card spec-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="spec-header">
+            <div class="spec-id">
+              <span class="px-icon ic-green">▤</span>
+              <div>
+                <h3>Data &amp; BI Engineering</h3>
+                <span class="lvl-tag">SQL · PBI</span>
+              </div>
+            </div>
+            <span class="spec-toggle" aria-hidden="true">[+]</span>
           </div>
-          <h3>Data &amp; BI Engineering</h3>
-          <p data-i18n="about.dataDesc">Pipelines ETL, auditoría de Data Quality, modelado Star Schema Kimball y analítica avanzada en Power BI con DAX y Power Query M.</p>
+          <div class="spec-body">
+            <p data-i18n="about.dataDesc">Pipelines ETL, auditoría de Data Quality, modelado Star Schema Kimball y analítica avanzada en Power BI con DAX y Power Query M.</p>
+            <div class="tag-row">
+              <span>Python</span><span>SQL</span><span>Power BI</span><span>DAX</span>
+            </div>
+          </div>
         </article>
 
-        <article class="px-card">
-          <div class="card-top-row">
-            <span class="px-icon ic-amber">✦</span>
-            <span class="lvl-tag">RAG · LLM</span>
+        <article class="px-card spec-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="spec-header">
+            <div class="spec-id">
+              <span class="px-icon ic-amber">✦</span>
+              <div>
+                <h3>AI Engineering</h3>
+                <span class="lvl-tag">RAG · LLM</span>
+              </div>
+            </div>
+            <span class="spec-toggle" aria-hidden="true">[+]</span>
           </div>
-          <h3>AI Engineering</h3>
-          <p data-i18n="about.aiDesc">Asistentes RAG con citas verificables, búsqueda semántica, integración de LLMs y servicios de analítica inteligente con Python.</p>
+          <div class="spec-body">
+            <p data-i18n="about.aiDesc">Asistentes RAG con citas verificables, búsqueda semántica, integración de LLMs y servicios de analítica inteligente con Python.</p>
+            <div class="tag-row">
+              <span>RAG</span><span>LLMs</span><span>PyTorch</span><span>LangChain</span>
+            </div>
+          </div>
         </article>
 
-        <article class="px-card">
-          <div class="card-top-row">
-            <span class="px-icon ic-violet">&lt;/&gt;</span>
-            <span class="lvl-tag">API · WEB</span>
+        <article class="px-card spec-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="spec-header">
+            <div class="spec-id">
+              <span class="px-icon ic-violet">&lt;/&gt;</span>
+              <div>
+                <h3>Junior Development</h3>
+                <span class="lvl-tag">API · WEB</span>
+              </div>
+            </div>
+            <span class="spec-toggle" aria-hidden="true">[+]</span>
           </div>
-          <h3>Junior Development</h3>
-          <p data-i18n="about.devDesc">APIs REST seguras con FastAPI (Fintech/ledger), pruebas unitarias automatizadas, apps interactivas y código limpio bien documentado.</p>
+          <div class="spec-body">
+            <p data-i18n="about.devDesc">APIs REST seguras con FastAPI (Fintech/ledger), pruebas unitarias automatizadas, apps interactivas y código limpio bien documentado.</p>
+            <div class="tag-row">
+              <span>FastAPI</span><span>REST</span><span>JS</span><span>Git</span>
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- 8-Bit RPG Skill Bars (./skills) -->
+    <!-- 8-Bit Tech Stack with Brand Icons (./skills) -->
     <section id="skills" class="section">
       <div class="sec-head">
-        <p class="cmd-line"><span class="c-green">$</span> ./stats --skills --mode=8bit</p>
-        <h2 class="sec-title" data-i18n="stack.title">TECH STACK &amp; STATS</h2>
+        <p class="cmd-line"><span class="c-green">$</span> ./inventory --tech-icons --mode=8bit</p>
+        <h2 class="sec-title" data-i18n="stack.title">TECH STACK &amp; ICONOS</h2>
       </div>
 
       <div class="grid-2">
         <div class="px-card">
           <h3 class="c-cyan">☁ CLOUD &amp; DEVOPS</h3>
-          <div class="stat-list">
-            <div class="stat-row"><span>AWS (S3, Lambda, SQS, VPC, ECR)</span><div class="px-bar"><i style="width:85%"></i></div></div>
-            <div class="stat-row"><span>Docker &amp; Containers</span><div class="px-bar"><i style="width:82%"></i></div></div>
-            <div class="stat-row"><span>Terraform &amp; AWS SAM (IaC)</span><div class="px-bar"><i style="width:78%"></i></div></div>
-            <div class="stat-row"><span>GitHub Actions &amp; Linux</span><div class="px-bar"><i style="width:84%"></i></div></div>
+          <div class="tech-grid">
+            <div class="tech-tile">
+              <span class="tech-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </span>
+              <span>AWS</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/docker/38bdf8" alt="Docker" loading="lazy" /></span>
+              <span>Docker</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/terraform/c084fc" alt="Terraform" loading="lazy" /></span>
+              <span>Terraform</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/githubactions/38bdf8" alt="GitHub Actions" loading="lazy" /></span>
+              <span>GH Actions</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/linux/fbbf24" alt="Linux" loading="lazy" /></span>
+              <span>Linux</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/googlecloud/38bdf8" alt="Google Cloud" loading="lazy" /></span>
+              <span>GCP</span>
+            </div>
           </div>
         </div>
 
         <div class="px-card">
           <h3 class="c-green">▤ DATA ENGINEERING &amp; POWER BI</h3>
-          <div class="stat-list">
-            <div class="stat-row"><span>Python (ETL, Data Quality)</span><div class="px-bar bar-green"><i style="width:90%"></i></div></div>
-            <div class="stat-row"><span>SQL &amp; Kimball Star Schema</span><div class="px-bar bar-green"><i style="width:88%"></i></div></div>
-            <div class="stat-row"><span>Power BI (DAX, Power Query M)</span><div class="px-bar bar-green"><i style="width:86%"></i></div></div>
-            <div class="stat-row"><span>Pandas · Spark · BigQuery</span><div class="px-bar bar-green"><i style="width:75%"></i></div></div>
+          <div class="tech-grid">
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/python/00ff9d" alt="Python" loading="lazy" /></span>
+              <span>Python</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/postgresql/38bdf8" alt="SQL PostgreSQL" loading="lazy" /></span>
+              <span>SQL</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico">
+                <svg viewBox="0 0 24 24" fill="#fbbf24"><rect x="3" y="13" width="4" height="8"/><rect x="10" y="8" width="4" height="13"/><rect x="17" y="3" width="4" height="18"/></svg>
+              </span>
+              <span>Power BI</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/pandas/c084fc" alt="Pandas" loading="lazy" /></span>
+              <span>Pandas</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/apachespark/fbbf24" alt="Apache Spark" loading="lazy" /></span>
+              <span>Spark</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/googlebigquery/38bdf8" alt="BigQuery" loading="lazy" /></span>
+              <span>BigQuery</span>
+            </div>
           </div>
         </div>
 
         <div class="px-card">
           <h3 class="c-amber">✦ AI &amp; MACHINE LEARNING</h3>
-          <div class="stat-list">
-            <div class="stat-row"><span>RAG &amp; Semantic Retrieval</span><div class="px-bar bar-amber"><i style="width:84%"></i></div></div>
-            <div class="stat-row"><span>LLM APIs &amp; LangChain</span><div class="px-bar bar-amber"><i style="width:80%"></i></div></div>
-            <div class="stat-row"><span>Scikit-learn &amp; PyTorch</span><div class="px-bar bar-amber"><i style="width:74%"></i></div></div>
+          <div class="tech-grid">
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/pytorch/ff5f56" alt="PyTorch" loading="lazy" /></span>
+              <span>PyTorch</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/scikitlearn/fbbf24" alt="Scikit-learn" loading="lazy" /></span>
+              <span>Scikit-learn</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/langchain/00ff9d" alt="LangChain" loading="lazy" /></span>
+              <span>LangChain</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/huggingface/fbbf24" alt="Hugging Face" loading="lazy" /></span>
+              <span>Hugging Face</span>
+            </div>
           </div>
         </div>
 
         <div class="px-card">
           <h3 class="c-violet">&lt;/&gt; BACKEND &amp; WEB</h3>
-          <div class="stat-list">
-            <div class="stat-row"><span>FastAPI &amp; REST APIs</span><div class="px-bar bar-violet"><i style="width:86%"></i></div></div>
-            <div class="stat-row"><span>JavaScript · HTML5 · CSS3</span><div class="px-bar bar-violet"><i style="width:84%"></i></div></div>
-            <div class="stat-row"><span>Git · Unit Testing · Clean Code</span><div class="px-bar bar-violet"><i style="width:88%"></i></div></div>
+          <div class="tech-grid">
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/fastapi/00ff9d" alt="FastAPI" loading="lazy" /></span>
+              <span>FastAPI</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/javascript/fbbf24" alt="JavaScript" loading="lazy" /></span>
+              <span>JavaScript</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/html5/ff5f56" alt="HTML5" loading="lazy" /></span>
+              <span>HTML5</span>
+            </div>
+            <div class="tech-tile">
+              <span class="tech-ico"><img src="https://cdn.simpleicons.org/git/ff5f56" alt="Git" loading="lazy" /></span>
+              <span>Git</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Directory (./projects) with Filter Tabs -->
+    <!-- Projects Carousel (./projects) with Filter Tabs -->
     <section id="projects" class="section">
       <div class="sec-head-row">
         <div>
-          <p class="cmd-line"><span class="c-green">$</span> ls -la ./projects --interactive</p>
+          <p class="cmd-line"><span class="c-green">$</span> ls -la ./projects --carousel</p>
           <h2 class="sec-title" data-i18n="projects.title">PROYECTOS &amp; DEMOS EN VIVO</h2>
         </div>
         <div class="filter-bar" role="tablist" aria-label="Filter projects">
@@ -215,7 +326,15 @@
         </div>
       </div>
 
-      <div class="grid-3" id="projectsGrid">
+      <div class="carousel-controls">
+        <button id="carouselPrev" class="px-btn" type="button" aria-label="Previous projects">◀ PREV</button>
+        <div id="carouselDots" class="carousel-dots" aria-label="Carousel pages"></div>
+        <span id="carouselCounter" class="carousel-counter">[ 01 / 04 ]</span>
+        <button id="carouselNext" class="px-btn" type="button" aria-label="Next projects">NEXT ▶</button>
+      </div>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="projectsGrid">
         <!-- 1. Real-Time Cloud Simulator -->
         <article class="px-card proj-card" data-tags="live cloud ai">
           <div class="proj-head">
@@ -379,6 +498,7 @@
             <a href="https://github.com/federicomoza/aws-iac-cloud-starter" target="_blank" rel="noopener noreferrer" class="btn-sm btn-cyan" data-i18n="projects.viewRepo">VIEW REPO →</a>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
