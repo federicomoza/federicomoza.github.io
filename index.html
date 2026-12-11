@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="crt-on">
   <!-- Subtle CRT Scanlines Overlay -->
@@ -57,7 +57,7 @@
         <div class="hero-left">
           <div class="pixel-badge-row">
             <span class="pixel-tag tag-green" data-i18n="hero.status">PLAYER 1 · OPEN TO WORK</span>
-            <span class="pixel-tag tag-cyan">10 REPOS · 4 LIVE APPS</span>
+            <span class="pixel-tag tag-cyan">11 REPOS · 5 LIVE APPS</span>
           </div>
 
           <p class="cmd-line"><span class="c-green">$</span> whoami</p>
@@ -367,8 +367,8 @@
           <h2 class="sec-title" data-i18n="projects.title">PROYECTOS &amp; DEMOS EN VIVO</h2>
         </div>
         <div class="filter-bar" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all" type="button">ALL (10)</button>
-          <button class="filter-btn" data-filter="live" type="button">● LIVE APPS (4)</button>
+          <button class="filter-btn active" data-filter="all" type="button">ALL (11)</button>
+          <button class="filter-btn" data-filter="live" type="button">● LIVE APPS (5)</button>
           <button class="filter-btn" data-filter="cloud" type="button">CLOUD</button>
           <button class="filter-btn" data-filter="data" type="button">DATA / BI</button>
           <button class="filter-btn" data-filter="ai" type="button">AI / API</button>
@@ -384,6 +384,38 @@
 
       <div class="carousel-viewport">
         <div class="carousel-track" id="projectsGrid">
+        <!-- 0. RetailGuard AI Platform (★ FLAGSHIP) -->
+        <article class="px-card proj-card" data-tags="live cloud data ai" data-preview="https://federicomoza.github.io/retailguard-ai-platform/">
+          <div class="proj-head">
+            <span class="live-pill">★ FLAGSHIP · LIVE</span>
+            <span class="cat-pill">CLOUD · DATA · AI · BI</span>
+          </div>
+          <button class="proj-toggle-head" type="button" aria-expanded="false">
+            <h3 data-i18n="projects.p11Title">RetailGuard AI — Enterprise Platform</h3>
+            <span class="proj-toggle-ind">[+]</span>
+          </button>
+          <div class="proj-details">
+            <div class="mini-preview-wrap">
+              <div class="mini-preview-bar">
+                <span>LIVE_EMBED.EXE</span>
+                <button class="mini-expand-btn" type="button" data-open-preview="https://federicomoza.github.io/retailguard-ai-platform/" data-preview-title="RetailGuard AI — Enterprise Platform">[⛶ FULL]</button>
+              </div>
+              <div class="mini-iframe-stage">
+                <iframe class="mini-iframe" data-src="https://federicomoza.github.io/retailguard-ai-platform/" title="Preview RetailGuard AI Control Tower" loading="lazy"></iframe>
+              </div>
+            </div>
+            <p data-i18n="projects.p11Desc">Plataforma Enterprise End-to-End: ETL Medallion (Bronze→Silver→Gold), Fraud AI explicable, Churn RFM, AI Copilot, FastAPI, AWS Terraform+Lambda, Power BI DAX y Control Tower de 5 pestañas.</p>
+            <div class="tag-row">
+              <span>Medallion</span><span>Fraud AI</span><span>FastAPI</span><span>Terraform</span><span>DAX</span>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <button class="btn-sm btn-amber" type="button" data-open-preview="https://federicomoza.github.io/retailguard-ai-platform/" data-preview-title="RetailGuard AI — Enterprise Platform" data-i18n="projects.previewBtn">👁 PREVIEW</button>
+            <a href="https://federicomoza.github.io/retailguard-ai-platform/" target="_blank" rel="noopener noreferrer" class="btn-sm btn-green" data-i18n="projects.tryLive">▶ RUN DEMO</a>
+            <a href="https://github.com/federicomoza/retailguard-ai-platform" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost">CODE</a>
+          </div>
+        </article>
+
         <!-- 1. Real-Time Cloud Simulator -->
         <article class="px-card proj-card" data-tags="live cloud ai" data-preview="https://federicomoza.github.io/realtime-cloud-pipeline-simulator/">
           <div class="proj-head">
@@ -756,6 +788,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

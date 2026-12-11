@@ -35,6 +35,9 @@ const translations = {
     "projects.tryLive": "▶ RUN DEMO",
     "projects.viewRepo": "VIEW REPO →",
 
+    "projects.p11Title": "RetailGuard AI — Enterprise Platform",
+    "projects.p11Desc":
+      "Plataforma Enterprise End-to-End: ETL Medallion (Bronze→Silver→Gold), Fraud AI explicable, Churn RFM, AI Copilot, FastAPI, AWS Terraform+Lambda, Power BI DAX y Control Tower de 5 pestañas.",
     "projects.p9Title": "Real-Time Cloud & AI Pipeline Simulator",
     "projects.p9Desc":
       "Simulador animado en tiempo real de arquitectura AWS (API Gateway → SQS → Lambda → S3 → AI) con picos 3x, Chaos Engineering y logs JSON.",
@@ -127,6 +130,9 @@ const translations = {
     "projects.tryLive": "▶ RUN DEMO",
     "projects.viewRepo": "VIEW REPO →",
 
+    "projects.p11Title": "RetailGuard AI — Enterprise Platform",
+    "projects.p11Desc":
+      "End-to-End Enterprise Platform: Medallion ETL (Bronze→Silver→Gold), Explainable Fraud AI, RFM Churn, AI Copilot, FastAPI, AWS Terraform+Lambda, Power BI DAX & 5-tab Control Tower.",
     "projects.p9Title": "Real-Time Cloud & AI Pipeline Simulator",
     "projects.p9Desc":
       "Live 60fps AWS + AI streaming simulator (API Gateway → SQS → Lambda → S3 → AI) with 3x traffic spikes, Chaos Engineering & JSON logs.",
@@ -321,7 +327,7 @@ function runCommand(raw) {
         ? "Federico Moza (Federico Molano) — Junior Dev · Cloud (AWS) · AI · Data & Power BI Engineer · Colombia."
         : "Federico Moza (Federico Molano) — Junior Dev · Cloud (AWS) · AI · Data & Power BI Engineer · Colombia.",
     projects:
-      "10 repos published (4 live browser demos):\n• Real-Time Cloud & AI Simulator (60fps)\n• Power BI Enterprise Retail Analytics (DAX/M)\n• AWS Cost & FinOps Estimator\n• AI Data Explorer Studio\n• Fintech API · AI RAG · ETL · AWS Serverless · IaC",
+      "11 repos published (5 live browser demos):\n• ★ RetailGuard AI — Enterprise Platform (Medallion + Fraud AI + AWS + PBI)\n• Real-Time Cloud & AI Simulator (60fps)\n• Power BI Enterprise Retail Analytics (DAX/M)\n• AWS Cost & FinOps Estimator · AI Data Studio\n• Fintech API · AI RAG · ETL · AWS Serverless · IaC",
     skills:
       "AWS (Lambda, SQS, S3, VPC, Terraform) · Python · SQL · Power BI (DAX/M) · FastAPI · RAG/LLMs · Docker · GitHub Actions",
     education:
@@ -915,12 +921,12 @@ function getPetResponse(rawText) {
         : "🤖 I built a FastAPI RAG Knowledge Assistant with verifiable citations plus the interactive AI Data Explorer Studio!",
     };
   }
-  if (q.includes("proyect") || q.includes("demo") || q.includes("portafolio")) {
+  if (q.includes("proyect") || q.includes("demo") || q.includes("portafolio") || q.includes("retailguard")) {
     return {
       anim: "jump",
       text: isEs
-        ? "🚀 Tengo 10 repos en GitHub y 4 apps ejecutables directo aquí con 👁 PREVIEW (Simulador AWS, Power BI, FinOps y AI Data Studio)."
-        : "🚀 10 GitHub repos & 4 live browser apps you can run right here via 👁 PREVIEW!",
+        ? "🚀 ¡Mira mi proyecto estrella RetailGuard AI (#1 en el carrusel) + otros 10 repos y 5 apps en vivo con 👁 PREVIEW!"
+        : "🚀 Check out my flagship RetailGuard AI Platform (#1 in carousel) + 10 more repos & 5 live apps via 👁 PREVIEW!",
     };
   }
   if (q.includes("uni") || q.includes("educa") || q.includes("estudio") || q.includes("sergio") || q.includes("semillero") || q.includes("egresado")) {
