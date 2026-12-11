@@ -38,6 +38,9 @@ const translations = {
     "projects.p11Title": "RetailGuard AI — Enterprise Platform",
     "projects.p11Desc":
       "Plataforma Enterprise End-to-End: ETL Medallion (Bronze→Silver→Gold), Fraud AI explicable, Churn RFM, AI Copilot, FastAPI, AWS Terraform+Lambda, Power BI DAX y Control Tower de 5 pestañas.",
+    "projects.p12Title": "n8n AI & Data Automation Suite",
+    "projects.p12Desc":
+      "3 flujos n8n JSON importables (AI Lead Qualifier, Monitor DQ/Fraude e Ingesta RAG) + Docker Compose PostgreSQL, validador CI y Simulador interactivo de nodos.",
     "projects.p9Title": "Real-Time Cloud & AI Pipeline Simulator",
     "projects.p9Desc":
       "Simulador animado en tiempo real de arquitectura AWS (API Gateway → SQS → Lambda → S3 → AI) con picos 3x, Chaos Engineering y logs JSON.",
@@ -133,6 +136,9 @@ const translations = {
     "projects.p11Title": "RetailGuard AI — Enterprise Platform",
     "projects.p11Desc":
       "End-to-End Enterprise Platform: Medallion ETL (Bronze→Silver→Gold), Explainable Fraud AI, RFM Churn, AI Copilot, FastAPI, AWS Terraform+Lambda, Power BI DAX & 5-tab Control Tower.",
+    "projects.p12Title": "n8n AI & Data Automation Suite",
+    "projects.p12Desc":
+      "3 importable n8n workflow JSONs (AI Lead Qualifier, Cloud DQ Monitor & RAG Ingestion) + Docker Compose PostgreSQL, CI validator & interactive node simulator.",
     "projects.p9Title": "Real-Time Cloud & AI Pipeline Simulator",
     "projects.p9Desc":
       "Live 60fps AWS + AI streaming simulator (API Gateway → SQS → Lambda → S3 → AI) with 3x traffic spikes, Chaos Engineering & JSON logs.",
@@ -327,9 +333,9 @@ function runCommand(raw) {
         ? "Federico Moza (Federico Molano) — Junior Dev · Cloud (AWS) · AI · Data & Power BI Engineer · Colombia."
         : "Federico Moza (Federico Molano) — Junior Dev · Cloud (AWS) · AI · Data & Power BI Engineer · Colombia.",
     projects:
-      "11 repos published (5 live browser demos):\n• ★ RetailGuard AI — Enterprise Platform (Medallion + Fraud AI + AWS + PBI)\n• Real-Time Cloud & AI Simulator (60fps)\n• Power BI Enterprise Retail Analytics (DAX/M)\n• AWS Cost & FinOps Estimator · AI Data Studio\n• Fintech API · AI RAG · ETL · AWS Serverless · IaC",
+      "12 repos published (6 live browser demos):\n• ★ RetailGuard AI — Enterprise Platform (Medallion + Fraud AI + AWS + PBI)\n• n8n AI & Data Automation Suite (Live Workflow Simulator)\n• Real-Time Cloud & AI Simulator (60fps)\n• Power BI Enterprise Retail Analytics (DAX/M)\n• AWS FinOps · AI Data Studio · Fintech API · AI RAG · ETL · Serverless",
     skills:
-      "AWS (Lambda, SQS, S3, VPC, Terraform) · Python · SQL · Power BI (DAX/M) · FastAPI · RAG/LLMs · Docker · GitHub Actions",
+      "AWS (Lambda, SQS, S3, VPC, Terraform) · n8n · Python · SQL · Power BI (DAX/M) · FastAPI · RAG/LLMs · Docker · CI/CD",
     education:
       currentLang === "es"
         ? "Egresado de la Universidad Sergio Arboleda (Colombia) · Semillero de Investigación · Proyectos Independientes Cloud/Data/AI."
@@ -450,6 +456,11 @@ const TECH_INFO = {
     name: "BigQuery",
     es: "Data warehouse serverless en la nube capaz de ejecutar analítica SQL sobre terabytes de datos en segundos.",
     en: "Serverless cloud data warehouse designed to run analytical SQL queries across massive datasets in seconds."
+  },
+  n8n: {
+    name: "n8n Workflow Automation",
+    es: "Plataforma de automatización visual y nodos AI. Orquesta Webhooks, APIs REST, LLMs, PostgreSQL, Slack y AWS con flujos JSON reproducibles.",
+    en: "Visual & AI workflow automation platform orchestrating Webhooks, REST APIs, LLMs, PostgreSQL, Slack, and AWS via reproducible JSON workflows."
   },
   pytorch: {
     name: "PyTorch",
@@ -921,12 +932,20 @@ function getPetResponse(rawText) {
         : "🤖 I built a FastAPI RAG Knowledge Assistant with verifiable citations plus the interactive AI Data Explorer Studio!",
     };
   }
+  if (q.includes("n8n") || q.includes("automat") || q.includes("workflow")) {
+    return {
+      anim: "work",
+      text: isEs
+        ? "⚡ ¡Mira mi suite de n8n! Incluye 3 flujos JSON importables (Lead AI, DQ Monitor y RAG Ingestion) + simulador interactivo de nodos en vivo."
+        : "⚡ Check out my n8n Automation Suite! 3 importable workflow JSONs (AI Leads, DQ Monitor, RAG Ingestion) + live interactive node simulator.",
+    };
+  }
   if (q.includes("proyect") || q.includes("demo") || q.includes("portafolio") || q.includes("retailguard")) {
     return {
       anim: "jump",
       text: isEs
-        ? "🚀 ¡Mira mi proyecto estrella RetailGuard AI (#1 en el carrusel) + otros 10 repos y 5 apps en vivo con 👁 PREVIEW!"
-        : "🚀 Check out my flagship RetailGuard AI Platform (#1 in carousel) + 10 more repos & 5 live apps via 👁 PREVIEW!",
+        ? "🚀 ¡Mira RetailGuard AI (#1), n8n Automation Suite (#2) y otros 10 repos con 6 apps en vivo via 👁 PREVIEW!"
+        : "🚀 Check out RetailGuard AI (#1), n8n Automation Suite (#2), and 10 more repos with 6 live apps via 👁 PREVIEW!",
     };
   }
   if (q.includes("uni") || q.includes("educa") || q.includes("estudio") || q.includes("sergio") || q.includes("semillero") || q.includes("egresado")) {
